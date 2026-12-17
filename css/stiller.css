@@ -134,8 +134,7 @@
  background:rgb(var(--zemin-rgb)/.72);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 1px var(--cizgi),0 18px 40px -24px rgb(0 0 0/.35)}
 [data-stil=modern] .ust:not(.dolu){--on:inherit;--metin:inherit;--ana-bg:inherit;--ana-yazi:inherit;color:var(--metin)}
 [data-stil=modern] .ust:not(.dolu) .logo{--logo-mavi:inherit;--logo-gri:inherit}
-[data-stil=modern] .ust:before{display:none}
-[data-stil=modern] .ust:not(.dolu) .logo-svg{filter:none}
+[data-stil=modern] .ust:not(.dolu):not(:focus-within){transform:translate(-50%,-140%)}
 [data-stil=modern] .ust-ic{width:auto;height:60px;padding:0 8px 0 20px}
 [data-stil=modern] .ust .logo-svg{height:34px;width:auto}
 [data-stil=modern] .menu{background:none;box-shadow:none;margin-inline:auto}

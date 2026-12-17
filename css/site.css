@@ -49,10 +49,9 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.025em;margin:0;font-weight:700}
 .logo{display:inline-flex;align-items:center;text-decoration:none;line-height:0}
 .logo-svg{display:block;height:46px;width:auto;aspect-ratio:1728/392}
 .ust:not(.dolu) .logo{--logo-mavi:#5cb6ec;--logo-gri:#fff}
-/* Fotoğraf üstünde logo ve menü desende kaybolmasın: üstten yumuşak koyu geçiş + logoya ince gölge */
-.ust:before{content:"";position:absolute;inset:0 0 auto;height:150px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:linear-gradient(180deg,rgb(10 11 13/.78) 0%,rgb(10 11 13/.5) 45%,rgb(10 11 13/.18) 75%,transparent)}
-.ust:not(.dolu):before{opacity:1}
-.ust:not(.dolu) .logo-svg{filter:drop-shadow(0 0 1px rgb(0 0 0/.55)) drop-shadow(0 1px 8px rgb(0 0 0/.6))}
+/* Ana sayfa ilk açıldığında üst menü görünmez; aşağı kaydırınca (.dolu) yukarıdan iner. Klavyeyle odaklanınca da görünür. */
+.ust{transition:background .3s,box-shadow .3s,transform .45s cubic-bezier(.22,.61,.36,1),opacity .3s}
+.ust:not(.dolu):not(:focus-within){transform:translateY(-110%);opacity:0;pointer-events:none}
 @media (max-width:640px){.logo-svg{height:38px}}
 /* Küçük telefonlar: logo + tema + menü sığsın; teklif formuna menüdeki "Bize Ulaşın" ve alttaki WhatsApp götürür */
 @media (max-width:440px){.ust-ic{gap:10px}.ust-eylem{gap:6px}.ust-eylem .dugme{display:none}.logo-svg{height:34px}}
