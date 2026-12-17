@@ -7,8 +7,22 @@
   // Tam adres: CSS değişkenindeki göreli url() stil dosyasına göre çözülür
   var desenUrl = function (d) { return 'url("' + new URL('img/desen/' + d + '.png', document.baseURI).href + '")'; };
 
-  /* ---------------- Kahraman 14 desen tam ekran slayt + dolma çubuğu ---------------- */
-  var kSlaytlar = $$('#kahraman-gorsel img'), kCubuklar = $$('#kahraman-sayac .ks-cubuklar button'), kEtiket = $('#kahraman-etiket'), kSayac = $('#kahraman-sayac');
+  /* ---------------- Kahraman: en çok satanlar tam ekran slayt + dolma çubuğu ---------------- */
+  var kSlaytlar = $$('#kahraman-gorsel img'), kEtiket = $('#kahraman-etiket'), kSayac = $('#kahraman-sayac');
+  // Çubuklar görsellerden üretilir; tek görsel varsa sayaç gizli kalır
+  var kCubukKutu = $('#kahraman-sayac .ks-cubuklar');
+  if (kSayac && kCubukKutu && kSlaytlar.length > 1) {
+    kSlaytlar.forEach(function (img, i) {
+      var et = img.getAttribute('data-etiket') || '', b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(i === 0));
+      b.title = et; b.setAttribute('aria-label', (i + 1) + '. görsel: ' + et); b.innerHTML = '<i></i>';
+      kCubukKutu.appendChild(b);
+      img.setAttribute('data-etiket', String(i + 1).padStart(2, '0') + '/' + String(kSlaytlar.length).padStart(2, '0') + ' · ' + et);
+    });
+    if (kEtiket) kEtiket.textContent = kSlaytlar[0].getAttribute('data-etiket');
+    kSayac.hidden = false;
+  }
+  var kCubuklar = $$('#kahraman-sayac .ks-cubuklar button');
   var kSira = 0;
   if (kSlaytlar.length > 1 && kCubuklar.length === kSlaytlar.length) {
     var kSure = 4800, kGecen = 0, kSon = performance.now(), kDur = false, kTemizle = 0;
@@ -154,10 +168,7 @@
     secim.desen = d;
     $$('button', desenKutu).forEach(function (b, i) { b.setAttribute('aria-pressed', DESENLER[i] === d); });
     sahne.style.setProperty('--m', desenUrl(d.id));
-    // 60×60 panel, 30×30’un iki katı büyüklükte görünür
-    var kucuk = window.matchMedia('(max-width:640px)').matches;
-    /* 30×30 karo gerçek oranın (yarısı) ~1,5 katı çizilir: perspektifte çok sık görünmesin (kullanıcı isteği) */
-    sahne.style.setProperty('--k', (d.olcu === '30' ? (kucuk ? 104 : 156) : (kucuk ? 140 : 208)) + 'px');
+    sahne.setAttribute('data-olcu', d.olcu); // 60×60: görünür T24 profili, 30×30: ince clip-in derzi
     $('#sim-ad').innerHTML = d.ad + '<small>' + d.olcu + '×' + d.olcu + ' cm · ' + (d.olcu === '30' ? 'Clip-in' : 'T24') + ' sistem</small>';
     $('#sim-etiket-ad').textContent = d.ad;
     $('#sim-etiket-olcu').textContent = olcuYazi(d.olcu);
@@ -180,6 +191,29 @@
       secim.isik = b.textContent.trim(); simWa();
     });
   });
+  /* Simülatör: tavanımızı fotoğraftaki gri göbeğin dört köşesine perspektifle oturt (css "Tavan simülatörü" notu) */
+  var simAlan = $('#sim-alan');
+  var GOBEK = [[318, 118], [1681, 118], [1314, 482], [684, 482]], FOTO_W = 2000, FOTO_H = 1125, ALAN_W = 1400, ALAN_H = 1470;
+  function simYerlestir() {
+    var W = sahne.clientWidth, H = sahne.clientHeight;
+    if (!W || !H) return;
+    var s = Math.max(W / FOTO_W, H / FOTO_H), ox = (W - FOTO_W * s) / 2, oy = (H - FOTO_H * s) * 0.3;
+    var mx = (GOBEK[0][0] + GOBEK[1][0]) / 2, my = (GOBEK[0][1] + GOBEK[2][1]) / 2;
+    var q = GOBEK.map(function (p) { // kenarda gri çizgi kalmasın diye 2 px dışa taşır
+      var dx = p[0] - mx, dy = p[1] - my, l = Math.sqrt(dx * dx + dy * dy) || 1;
+      return [ox + (p[0] + dx / l * 2) * s, oy + (p[1] + dy / l * 2) * s];
+    });
+    var x0 = q[0][0], y0 = q[0][1], x1 = q[1][0], y1 = q[1][1], x2 = q[2][0], y2 = q[2][1], x3 = q[3][0], y3 = q[3][1];
+    var dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+    var den = dx1 * dy2 - dx2 * dy1, g = (dx3 * dy2 - dx2 * dy3) / den, h = (dx1 * dy3 - dx3 * dy1) / den;
+    var a = x1 - x0 + g * x1, b = x3 - x0 + h * x3, d = y1 - y0 + g * y1, e = y3 - y0 + h * y3;
+    simAlan.style.transform = 'matrix3d(' + [a / ALAN_W, d / ALAN_W, 0, g / ALAN_W, b / ALAN_H, e / ALAN_H, 0, h / ALAN_H, 0, 0, 1, 0, x0, y0, 0, 1].join(',') + ')';
+    simAlan.classList.add('hazir');
+  }
+  if (simAlan) {
+    simYerlestir();
+    if (window.ResizeObserver) new ResizeObserver(simYerlestir).observe(sahne); else window.addEventListener('resize', simYerlestir);
+  }
   function simWa() {
     var a = $('#sim-wa');
     a.href = waLink('Merhaba, sitenizdeki simülatörde şu tavanı beğendim: ' + secim.desen.ad + ' ' + olcuYazi(secim.desen.olcu) +
