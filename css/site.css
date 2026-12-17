@@ -181,7 +181,7 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.025em;margin:0;font-weight:700}
 .filtre{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--kart);box-shadow:inset 0 0 0 1px var(--cizgi),var(--kart-golge)}
 .filtre button{border:0;background:none;padding:9px 18px;border-radius:999px;font-size:15px;font-weight:600;color:var(--soluk);cursor:pointer;white-space:nowrap}
 @media (max-width:440px){.filtre{display:flex;width:100%}.filtre button{flex:1 1 auto;padding:9px 6px;font-size:13.5px}}
-.filtre button[aria-pressed=true]{background:var(--metin);color:var(--zemin)}
+.filtre button[aria-pressed=true]{background:var(--ana-bg);color:var(--ana-yazi)}
 .koleksiyon{--sut:2;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
 .koleksiyon>.model{width:calc((100% - (var(--sut) - 1) * 16px) / var(--sut))}
 @media (min-width:760px){.koleksiyon{--sut:3}}
@@ -272,7 +272,7 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.025em;margin:0;font-weight:700}
 .desen-sec button[aria-pressed=true]{box-shadow:0 0 0 2px var(--kart),0 0 0 4px var(--altin)}
 .secenekler{display:flex;flex-wrap:wrap;gap:8px}
 .secenekler button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;border:0;cursor:pointer;background:rgb(var(--on)/.06);box-shadow:inset 0 0 0 1px var(--cizgi2);font-size:14.5px;font-weight:600}
-.secenekler button[aria-pressed=true]{background:var(--metin);color:var(--zemin)}
+.secenekler button[aria-pressed=true]{background:var(--ana-bg);color:var(--ana-yazi)}
 .secenekler .renk-nokta{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(127 127 127/.5)}
 .sim-ad{font-size:24px;font-weight:700;letter-spacing:-.02em}
 .sim-ad small{display:block;margin-top:4px;font-size:14px;color:var(--soluk);font-weight:500;letter-spacing:0}
