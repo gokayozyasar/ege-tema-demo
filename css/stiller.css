@@ -3,7 +3,7 @@
    taşınır, bu dosya ve js/site.js'teki "Tasarım seçici" bölümü silinir. */
 
 /* ---------- Seçici ---------- */
-.stil-sec{position:fixed;right:16px;bottom:max(84px,calc(env(safe-area-inset-bottom) + 72px));z-index:60;font-family:inherit}
+.stil-sec{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:60;font-family:inherit}
 .stil-sec>button{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:0;border-radius:999px;cursor:pointer;font-size:14px;font-weight:650;color:#16110a;background:#e9cf9c;box-shadow:0 12px 30px -10px rgb(0 0 0/.55)}
 .stil-sec>button b{font-weight:800}
 .stil-liste{position:absolute;right:0;bottom:52px;width:260px;padding:8px;border-radius:16px;background:#141414;color:#f1ece3;box-shadow:0 24px 60px -20px rgb(0 0 0/.7),inset 0 0 0 1px rgb(255 255 255/.08)}
@@ -28,6 +28,7 @@
 [data-stil=galeri] .kahraman h1 em{background:none;color:#e8d2a6;-webkit-text-fill-color:#e8d2a6}
 [data-stil=galeri] .kahraman:after{background:linear-gradient(180deg,rgb(10 10 10/.45) 0%,rgb(10 10 10/.15) 35%,rgb(10 10 10/.75) 100%),linear-gradient(90deg,rgb(10 10 10/.6),transparent 70%)}
 [data-stil=galeri] .kahraman-alt{border-radius:0;background:rgb(255 255 255/.18)}
+[data-stil=galeri] .kahraman-sayac,[data-stil=galeri] .ks-cubuklar button:before,[data-stil=galeri] .ks-cubuklar button i{border-radius:0}
 [data-stil=galeri] .kahraman-alt div{background:rgb(10 10 10/.55)}
 [data-stil=galeri] .kahraman-alt b{font-weight:300;letter-spacing:-.03em}
 [data-stil=galeri] .rozet,[data-stil=galeri] .kahraman .rozet{border-radius:0;background:none;box-shadow:none;padding:0;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
@@ -133,26 +134,26 @@
  background:rgb(var(--zemin-rgb)/.72);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 1px var(--cizgi),0 18px 40px -24px rgb(0 0 0/.35)}
 [data-stil=modern] .ust:not(.dolu){--on:inherit;--metin:inherit;--ana-bg:inherit;--ana-yazi:inherit;color:var(--metin)}
 [data-stil=modern] .ust:not(.dolu) .logo{--logo-mavi:inherit;--logo-gri:inherit}
+[data-stil=modern] .ust:before{display:none}
+[data-stil=modern] .ust:not(.dolu) .logo-svg{filter:none}
 [data-stil=modern] .ust-ic{width:auto;height:60px;padding:0 8px 0 20px}
 [data-stil=modern] .ust .logo-svg{height:34px;width:auto}
 [data-stil=modern] .menu{background:none;box-shadow:none;margin-inline:auto}
 [data-stil=modern] .ust-eylem{margin-left:0}
 [data-stil=modern] .mobil-menu{top:80px}
-/* Kahraman: kenardan boşluklu, yuvarlak çerçeve; içerik iki sütun */
-[data-stil=modern] .kahraman{margin:82px 10px 0;border-radius:28px;min-height:calc((100svh - 92px) / var(--z,1))}
-[data-stil=modern] .kahraman:after{background:linear-gradient(180deg,rgb(10 10 11/.25) 0%,rgb(10 10 11/.05) 35%,rgb(10 10 11/.7) 75%,rgb(10 10 11/.9) 100%)}
-[data-stil=modern] .kahraman-ic{padding:90px 0 36px;width:calc(100% - 56px)}
-[data-stil=modern] .kahraman h1{font-size:clamp(44px,7vw,124px);max-width:11ch;font-weight:700;letter-spacing:-.058em;line-height:.92}
-[data-stil=modern] .kahraman h1 em{background:none;color:#e9cf9c;-webkit-text-fill-color:#e9cf9c}
-[data-stil=modern] .kahraman .rozet{background:rgb(255 255 255/.1);backdrop-filter:blur(10px)}
+/* Kahraman: tam ekran (köşesiz, kenardan kenara), aydınlık tam arka plan görseli ve iki sütun içerik */
+[data-stil=modern] .kahraman{margin:0;border-radius:0;min-height:calc(100svh / var(--z,1))}
+[data-stil=modern] .kahraman:after{background:radial-gradient(62% 68% at 18% 76%,rgb(12 13 16/.54) 0%,rgb(12 13 16/.24) 54%,transparent 88%),linear-gradient(180deg,transparent 0%,transparent 56%,rgb(12 13 16/.38) 100%)}
+[data-stil=modern] .kahraman-ic{padding:112px 0 82px;width:var(--sar)}
+[data-stil=modern] .kahraman h1 em{text-shadow:none}
+[data-stil=modern] .kahraman h1{font-size:clamp(40px,6.2vw,104px);max-width:12ch;font-weight:700;letter-spacing:-.058em;line-height:.92;text-shadow:0 0 2px rgb(0 0 0/.45),0 2px 14px rgb(0 0 0/.6),0 0 38px rgb(0 0 0/.5)}
+[data-stil=modern] .kahraman h1 em{background:none;color:#f3d8a3;-webkit-text-fill-color:#f3d8a3}
+[data-stil=modern] .kahraman .rozet{justify-self:start;background:rgb(14 14 17/.5);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2)}
+[data-stil=modern] .kahraman-sayac{justify-self:start;background:rgb(14 14 17/.58);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2),0 10px 26px -14px rgb(0 0 0/.45)}
 [data-stil=modern] .kahraman-alt{margin-top:28px;gap:8px;background:none;box-shadow:none;border-radius:0;overflow:visible}
-[data-stil=modern] .kahraman-alt div{border-radius:18px;background:rgb(255 255 255/.08);box-shadow:inset 0 0 0 1px rgb(255 255 255/.14);backdrop-filter:blur(16px)}
+[data-stil=modern] .kahraman-alt div{border-radius:18px;background:rgb(14 14 17/.54);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 @media (min-width:1080px){
- [data-stil=modern] .kahraman{margin:84px 16px 0}
- [data-stil=modern] .kahraman-ic{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:56px;align-items:end;padding-bottom:48px;width:calc(100% - 96px)}
- [data-stil=modern] .kahraman-ic>*{grid-column:1}
- [data-stil=modern] .kahraman-alt{grid-column:2;grid-row:1/span 4;grid-template-columns:1fr;margin:0;align-self:end}
- [data-stil=modern] .kahraman-alt div{padding:16px 20px}
+ [data-stil=modern] .kahraman-ic{padding:118px 0 82px}
 }
 /* Dev, numaralı bölüm başlıkları */
 [data-stil=modern] .bolum-baslik{margin-bottom:56px}
@@ -188,16 +189,10 @@
  [data-stil=modern] .gruplar>.grup:nth-child(3) .etiketler,[data-stil=modern] .gruplar>.grup:nth-child(4) .etiketler{display:none}
  [data-stil=modern] .gruplar>.grup:nth-child(1) h3{font-size:44px}
 }
-/* Koleksiyon: yana kayan şerit */
-[data-stil=modern] .koleksiyon{flex-wrap:nowrap;justify-content:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:rgb(var(--on)/.25) transparent;overscroll-behavior-x:contain}
-[data-stil=modern] .koleksiyon>.model{flex:none;width:clamp(230px,23vw,320px);scroll-snap-align:start}
-[data-stil=modern] .model{border-radius:var(--r);background:var(--zemin);box-shadow:none}
+/* Koleksiyon: mevcut tasarımdaki gibi alt alta saran çok sütunlu ızgara (yana kaydırmasız) */
+[data-stil=modern] .model{border-radius:var(--r);background:var(--zemin);box-shadow:inset 0 0 0 1px var(--cizgi)}
 [data-stil=modern] .model-bilgi h3{font-size:22px;letter-spacing:-.03em}
 .kol-ok{display:none}
-[data-stil=modern] .kol-ok{display:flex;gap:8px}
-.kol-ok button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;color:var(--metin);background:rgb(var(--on)/.06);box-shadow:inset 0 0 0 1px var(--cizgi);transition:background .2s,transform .2s}
-.kol-ok button:hover{background:var(--ana-bg);color:var(--ana-yazi)}
-.kol-ok button:first-child svg{transform:scaleX(-1)}
 [data-stil=modern] .ozellikler{margin-top:40px}
 /* Showroom, kutular */
 [data-stil=modern] .mozaik{gap:10px}
@@ -209,7 +204,7 @@
 /* Kaydırmaya bağlı hareket (destekleyen tarayıcılarda) */
 @supports (animation-timeline:view()){
  @media (prefers-reduced-motion:no-preference){
-  [data-stil=modern] .kahraman-gorsel img{animation:m-paralaks linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+  [data-stil=modern] .kahraman-gorsel{animation:m-paralaks linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
   [data-stil=modern] .grup img,[data-stil=modern] .mozaik img{animation:m-yaklas linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
   [data-stil=modern] .bolum-baslik h2{animation:m-kay linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
  }
@@ -219,29 +214,3 @@
 @keyframes m-kay{from{opacity:.15;transform:translateX(-4%)}to{opacity:1;transform:none}}
 /* Alt bilgi: dev marka yazısı denendi, kullanıcı istemedi (2026-12-17) */
 [data-stil=modern] .alt{background:none;border-top:1px solid var(--cizgi)}
-@media (max-width:640px){
- [data-stil=modern] .kol-ok{display:none}
- [data-stil=modern] .koleksiyon>.model{width:72vw}
-}
-/* Kahraman (D): yazı düz koyu zeminde (okunurluk), fotoğraf ayrı çerçevede; görsel js/site.js'te Rumi tavana çevrilir */
-[data-stil=modern] .kahraman{display:flex;flex-direction:column;align-items:stretch;min-height:0;background:#111112}
-[data-stil=modern] .kahraman:after{display:none}
-[data-stil=modern] .kahraman-gorsel{position:relative;inset:auto;height:calc(44svh / var(--z,1));margin:8px 8px 0;border-radius:20px;overflow:hidden}
-[data-stil=modern] .kahraman-gorsel img{object-position:50% 40%}
-[data-stil=modern] .kahraman-ic{padding:30px 0 30px;width:calc(100% - 40px)}
-[data-stil=modern] .kahraman p.giris{color:#d9d4cb}
-@media (min-width:1080px){
- [data-stil=modern] .kahraman{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);min-height:calc((100svh - 100px) / var(--z,1))}
- [data-stil=modern] .kahraman-gorsel{grid-column:2;grid-row:1;height:auto;margin:14px;border-radius:22px}
- [data-stil=modern] .kahraman-ic{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:flex-end;width:auto;margin:0;padding:96px 24px 44px 56px}
- [data-stil=modern] .kahraman h1{font-size:clamp(48px,5.6vw,108px)}
- [data-stil=modern] .kahraman-alt{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px;align-self:stretch}
-}
-@media (min-width:1080px){
- [data-stil=modern] .kahraman-ic{align-items:flex-start}[data-stil=modern] .kahraman-ic>.kahraman-alt{align-self:stretch}
- [data-stil=modern] .kahraman-alt{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:36px}
- [data-stil=modern] .kahraman-alt div{padding:14px 14px}
- [data-stil=modern] .kahraman-alt b{font-size:clamp(17px,1.5vw,24px)}
- [data-stil=modern] .kahraman-alt span{font-size:12.5px;line-height:1.35;display:block;margin-top:2px}
- [data-stil=modern] .kahraman h1{font-size:clamp(46px,5.2vw,100px)}
-}

@@ -7,6 +7,80 @@
   // Tam adres: CSS değişkenindeki göreli url() stil dosyasına göre çözülür
   var desenUrl = function (d) { return 'url("' + new URL('img/desen/' + d + '.png', document.baseURI).href + '")'; };
 
+  /* ---------------- Kahraman 14 desen tam ekran slayt + dolma çubuğu ---------------- */
+  var kSlaytlar = $$('#kahraman-gorsel img'), kCubuklar = $$('#kahraman-sayac .ks-cubuklar button'), kEtiket = $('#kahraman-etiket'), kSayac = $('#kahraman-sayac');
+  var kSira = 0;
+  if (kSlaytlar.length > 1 && kCubuklar.length === kSlaytlar.length) {
+    var kSure = 4800, kGecen = 0, kSon = performance.now(), kDur = false, kTemizle = 0;
+    // Sıradaki 2 görseli önden yükle (14 görseli aynı anda çekmeden sıfır bekleme)
+    var kOndenYukle = function (indeks) {
+      for (var k = 1; k <= 2; k++) {
+        var s = kSlaytlar[(indeks + k) % kSlaytlar.length];
+        if (s && s.loading !== 'eager') s.loading = 'eager';
+      }
+    };
+    if (document.readyState === 'complete') setTimeout(function () { kOndenYukle(0); }, 120);
+    else window.addEventListener('load', function () { setTimeout(function () { kOndenYukle(0); }, 120); }, { once: true });
+
+    var kDolumYaz = function (oran) {
+      var aktifI = $('i', kCubuklar[kSira]);
+      if (aktifI) aktifI.style.setProperty('--dolum', oran.toFixed(4));
+    };
+    var kGec = function (yeni) {
+      yeni = (yeni + kSlaytlar.length) % kSlaytlar.length;
+      if (yeni === kSira) { kGecen = 0; kDolumYaz(0); return; }
+      var eski = kSira;
+      kSira = yeni; kGecen = 0;
+      kOndenYukle(yeni);
+      clearTimeout(kTemizle);
+      kSlaytlar.forEach(function (img, i) {
+        if (i !== eski && i !== yeni) img.classList.remove('aktif', 'onceki', 'ilk');
+      });
+      var eskiImg = kSlaytlar[eski], yeniImg = kSlaytlar[yeni];
+      yeniImg.loading = 'eager';
+      yeniImg.classList.remove('onceki', 'ilk');
+      void yeniImg.offsetWidth;
+      eskiImg.classList.remove('aktif', 'ilk');
+      eskiImg.classList.add('onceki');
+      yeniImg.classList.add('aktif');
+      kTemizle = setTimeout(function () { eskiImg.classList.remove('onceki'); }, 1250);
+
+      kCubuklar.forEach(function (b, i) {
+        b.setAttribute('aria-selected', String(i === yeni));
+        var cubukI = $('i', b);
+        if (cubukI) cubukI.style.setProperty('--dolum', '0');
+      });
+      if (kEtiket) {
+        kEtiket.classList.add('degis');
+        setTimeout(function () {
+          kEtiket.textContent = yeniImg.getAttribute('data-etiket') || '';
+          kEtiket.classList.remove('degis');
+        }, 140);
+      }
+    };
+    kCubuklar.forEach(function (b, i) {
+      b.addEventListener('click', function () { kSon = performance.now(); kGec(i); });
+    });
+    if (kSayac) {
+      kSayac.addEventListener('mouseenter', function () { kDur = true; });
+      kSayac.addEventListener('mouseleave', function () { kDur = false; kSon = performance.now(); });
+      kSayac.addEventListener('focusin', function () { kDur = true; });
+      kSayac.addEventListener('focusout', function () { kDur = false; kSon = performance.now(); });
+    }
+    document.addEventListener('visibilitychange', function () { kSon = performance.now(); });
+    var kDongu = function (simdi) {
+      var fark = Math.min(200, Math.max(0, simdi - kSon));
+      kSon = simdi;
+      if (!kDur && !document.hidden) {
+        kGecen += fark;
+        if (kGecen >= kSure) kGec(kSira + 1);
+        else kDolumYaz(kGecen / kSure);
+      }
+      requestAnimationFrame(kDongu);
+    };
+    requestAnimationFrame(kDongu);
+  }
+
   /* ---------------- Yorum şeritleri (Özyaşar düzeni) ---------------- */
   var YORUMLAR = window.YORUMLAR || [];
   if (YORUMLAR.length) {
@@ -126,6 +200,19 @@
     });
   });
   desenSec(DESENLER[0]);
+  // Kahramandaki "Tavanını online dene" düğmesi o an ekranda görünen deseni ve panel rengini simülatöre taşır
+  var kDene = $('#kahraman-dene');
+  if (kDene && kSlaytlar.length) {
+    kDene.addEventListener('click', function () {
+      var aktifSlayt = kSlaytlar[kSira];
+      var dId = aktifSlayt && aktifSlayt.getAttribute('data-desen');
+      var hedef = dId && DESENLER.filter(function (x) { return x.id === dId; })[0];
+      if (hedef) desenSec(hedef);
+      var acikMi = aktifSlayt && aktifSlayt.hasAttribute('data-acik');
+      var renkBtn = $('#renk-sec button' + (acikMi ? '[data-acik]' : ':not([data-acik])'));
+      if (renkBtn) renkBtn.click();
+    });
+  }
 
   /* ---------------- Metraj hesaplayıcı ---------------- */
   var SISTEM = {
