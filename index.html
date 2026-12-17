@@ -18,9 +18,8 @@
 <link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/foto/kahraman-akustik-karolam-genis.webp" as="image">
-<script id="tema-betik">(function(){var d=document.documentElement,q=new URLSearchParams(location.search),t=q.get("tema"),k=null,n=Date.now();window.egeGunes=function(t){var r=Math.PI/180,f=38.43*r,L=27.17,J=function(n){var s=n-L/360,M=(357.5291+.98560028*s)%360,C=1.9148*Math.sin(M*r)+.02*Math.sin(2*M*r)+.0003*Math.sin(3*M*r),l=(M+C+282.9372)%360,T=2451545+s+.0053*Math.sin(M*r)-.0069*Math.sin(2*l*r),e=Math.asin(Math.sin(l*r)*Math.sin(23.4397*r)),w=Math.acos((Math.sin(-.833*r)-Math.sin(f)*Math.sin(e))/(Math.cos(f)*Math.cos(e)))/r/360;return[(T-w-2440587.5)*864e5,(T+w-2440587.5)*864e5]},m=Math.round(t/864e5+2440587.5-2451545+L/360),a=J(m);return t<a[0]?{gece:!0,sonraki:a[0]}:t<a[1]?{gece:!1,sonraki:a[1]}:{gece:!0,sonraki:J(m+1)[0]}};if(t!=="gunduz"&&t!=="gece"){t=null;try{k=JSON.parse(localStorage.getItem("tema")||"null")}catch(e){}if(k&&(k.t==="gunduz"||k.t==="gece")&&n<k.bitis)t=k.t;if(!t)t=window.egeGunes(n).gece?"gece":"gunduz"}d.setAttribute("data-tema",t);d.style.colorScheme=t==="gunduz"?"light":"dark"})();(function(){var S=["galeri","isik","desen","modern"],q=new URLSearchParams(location.search).get("stil"),s=null;try{if(q){localStorage.setItem("stil",q)}s=q||localStorage.getItem("stil")}catch(e){s=q}if(S.indexOf(s)>-1)document.documentElement.setAttribute("data-stil",s)})();</script>
-<link rel="stylesheet" href="css/site.css?v=43">
-<link rel="stylesheet" href="css/stiller.css?v=17">
+<script id="tema-betik">(function(){var d=document.documentElement,q=new URLSearchParams(location.search),t=q.get("tema"),k=null,n=Date.now();window.egeGunes=function(t){var r=Math.PI/180,f=38.43*r,L=27.17,J=function(n){var s=n-L/360,M=(357.5291+.98560028*s)%360,C=1.9148*Math.sin(M*r)+.02*Math.sin(2*M*r)+.0003*Math.sin(3*M*r),l=(M+C+282.9372)%360,T=2451545+s+.0053*Math.sin(M*r)-.0069*Math.sin(2*l*r),e=Math.asin(Math.sin(l*r)*Math.sin(23.4397*r)),w=Math.acos((Math.sin(-.833*r)-Math.sin(f)*Math.sin(e))/(Math.cos(f)*Math.cos(e)))/r/360;return[(T-w-2440587.5)*864e5,(T+w-2440587.5)*864e5]},m=Math.round(t/864e5+2440587.5-2451545+L/360),a=J(m);return t<a[0]?{gece:!0,sonraki:a[0]}:t<a[1]?{gece:!1,sonraki:a[1]}:{gece:!0,sonraki:J(m+1)[0]}};if(t!=="gunduz"&&t!=="gece"){t=null;try{k=JSON.parse(localStorage.getItem("tema")||"null")}catch(e){}if(k&&(k.t==="gunduz"||k.t==="gece")&&n<k.bitis)t=k.t;if(!t)t=window.egeGunes(n).gece?"gece":"gunduz"}d.setAttribute("data-tema",t);d.style.colorScheme=t==="gunduz"?"light":"dark"})();</script>
+<link rel="stylesheet" href="css/site.css?v=47">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Ege Tema Yapı Malzemeleri San. Tic. Ltd. Şti.","alternateName":["Ege Tema Yapı","Asma Tavancı"],
 "url":"https://www.egetemayapi.com.tr/","telephone":"+90 532 055 03 53","email":"burakozyasar@gmail.com","image":"https://www.egetemayapi.com.tr/img/foto/magaza-cephe.webp",
@@ -173,7 +172,6 @@
  <div class="sar">
   <div class="bolum-baslik belir">
    <div><span class="ust-yazi">THEMA Dekoratif Koleksiyon</span><h2 id="koleksiyon-baslik">Desenini seç, tavanında dene</h2></div>
-   <div class="kol-ok"><button type="button" data-yon="-1" aria-label="Önceki desenler"><svg width="20" height="20"><use href="#i-sag"/></svg></button><button type="button" data-yon="1" aria-label="Sonraki desenler"><svg width="20" height="20"><use href="#i-sag"/></svg></button></div>
    <div class="filtre" role="group" aria-label="Ölçüye göre süz">
     <button type="button" aria-pressed="true" data-suz="hepsi">Tümü</button>
     <button type="button" aria-pressed="false" data-suz="30">30×30 Clip-in</button>
@@ -217,6 +215,7 @@
    <div class="sim-sahne" id="sim-sahne" data-olcu="30" role="img" aria-label="Seçilen desenle asma tavan önizlemesi">
     <img class="sim-foto" id="sim-foto" src="img/foto/sim-salon.webp" alt="" width="2000" height="1125" loading="lazy" decoding="async">
     <div class="sim-alan" id="sim-alan" aria-hidden="true"><div class="sim-isik-kutu"></div><div class="sim-panel-kap"><div class="sim-panel"></div></div><div class="sim-cerceve"></div><div class="sim-hale"></div></div>
+    <div class="sim-katman" id="sim-katman" aria-hidden="true"><img class="sim-foto sim-hazir" alt="" decoding="async"><div class="sim-k sim-k-panel"></div><div class="sim-k sim-k-isik"></div><div class="sim-k sim-k-kapali"></div></div>
     <div class="sim-renk" aria-hidden="true"></div>
     <div class="sim-etiket"><span id="sim-etiket-ad">Selçuklu Lale</span><span id="sim-etiket-olcu">30×30 Clip-in</span></div>
    </div>
@@ -224,15 +223,15 @@
     <div class="sim-ad" id="sim-ad">Selçuklu Lale<small>30×30 cm · Clip-in sistem</small></div>
     <div><h3>Desen</h3><div class="desen-sec" id="desen-sec"></div></div>
     <div><h3>Panel rengi</h3><div class="secenekler" id="renk-sec">
-     <button type="button" aria-pressed="true" data-renk="#141414"><span class="renk-nokta" style="background:#141414"></span>Siyah</button>
-     <button type="button" aria-pressed="false" data-renk="#f1f0ec" data-acik><span class="renk-nokta" style="background:#f1f0ec"></span>Beyaz</button>
+     <button type="button" aria-pressed="true" data-renk="#141414" data-kod="siyah"><span class="renk-nokta" style="background:#141414"></span>Siyah</button>
+     <button type="button" aria-pressed="false" data-renk="#f1f0ec" data-acik data-kod="beyaz"><span class="renk-nokta" style="background:#f1f0ec"></span>Beyaz</button>
     </div></div>
     <div><h3>Arka ışık</h3><div class="secenekler" id="isik-sec">
-     <button type="button" aria-pressed="true" data-isik="#ffd59a" data-isik2="#ffb85c">Sıcak</button>
-     <button type="button" aria-pressed="false" data-isik="#fff7ea" data-isik2="#f0e2c8">Gün ışığı</button>
-     <button type="button" aria-pressed="false" data-isik="#eef6ff" data-isik2="#bcd6ff">Soğuk</button>
-     <button type="button" aria-pressed="false" data-isik="#9cc9ff" data-isik2="#2f6fe0">Mavi LED</button>
-     <button type="button" aria-pressed="false" data-isik="kapali">Kapalı</button>
+     <button type="button" aria-pressed="true" data-isik="#ffd59a" data-isik2="#ffb85c" data-kod="sicak">Sıcak</button>
+     <button type="button" aria-pressed="false" data-isik="#fff7ea" data-isik2="#f0e2c8" data-kod="gunisigi">Gün ışığı</button>
+     <button type="button" aria-pressed="false" data-isik="#eef6ff" data-isik2="#bcd6ff" data-kod="soguk">Soğuk</button>
+     <button type="button" aria-pressed="false" data-isik="#9cc9ff" data-isik2="#2f6fe0" data-kod="mavi">Mavi LED</button>
+     <button type="button" aria-pressed="false" data-isik="kapali" data-kod="kapali">Kapalı</button>
     </div></div>
     <a class="dugme dugme-wa" id="sim-wa" href="https://wa.me/905320550353" style="margin-top:auto"><svg width="20" height="20"><use href="#i-wa"/></svg> Bu tavanı WhatsApp’tan sor</a>
    </div>
@@ -381,8 +380,8 @@
 
 <div class="buyut" id="buyut" hidden role="dialog" aria-modal="true" aria-label="Görsel"><img alt=""><button type="button" aria-label="Kapat">×</button></div>
 
-<script src="js/site.js?v=7"></script>
+<script src="js/site.js?v=8"></script>
 <script src="js/yorumlar.js?v=3"></script>
-<script src="js/ana.js?v=9"></script>
+<script src="js/ana.js?v=22"></script>
 </body>
 </html>

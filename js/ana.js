@@ -150,7 +150,7 @@
   var DESENLER = modeller.filter(function (m) { return m.getAttribute('data-desen'); }).map(function (m) {
     return { id: m.getAttribute('data-desen'), ad: m.getAttribute('data-ad'), olcu: m.getAttribute('data-olcu') };
   });
-  var sahne = $('#sim-sahne'), secim = { desen: DESENLER[0], renk: 'Siyah', isik: 'Sıcak' };
+  var sahne = $('#sim-sahne'), secim = { desen: DESENLER[0], renk: 'Siyah', isik: 'Sıcak', renkKod: 'siyah', isikKod: 'sicak' };
   var desenKutu = $('#desen-sec');
   DESENLER.forEach(function (d, i) {
     var b = document.createElement('button');
@@ -172,14 +172,14 @@
     $('#sim-ad').innerHTML = d.ad + '<small>' + d.olcu + '×' + d.olcu + ' cm · ' + (d.olcu === '30' ? 'Clip-in' : 'T24') + ' sistem</small>';
     $('#sim-etiket-ad').textContent = d.ad;
     $('#sim-etiket-olcu').textContent = olcuYazi(d.olcu);
-    simWa();
+    simWa(); simFoto();
   }
   $$('#renk-sec button').forEach(function (b) {
     b.addEventListener('click', function () {
       $$('#renk-sec button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
       sahne.style.setProperty('--renk', b.getAttribute('data-renk'));
       sahne.classList.toggle('acik-panel', b.hasAttribute('data-acik'));
-      secim.renk = b.textContent.trim(); simWa();
+      secim.renk = b.textContent.trim(); secim.renkKod = b.getAttribute('data-kod'); simWa(); simFoto();
     });
   });
   $$('#isik-sec button').forEach(function (b) {
@@ -188,9 +188,51 @@
       var i = b.getAttribute('data-isik');
       sahne.classList.toggle('kapali', i === 'kapali');
       if (i !== 'kapali') { sahne.style.setProperty('--isik', i); sahne.style.setProperty('--isik2', b.getAttribute('data-isik2')); }
-      secim.isik = b.textContent.trim(); simWa();
+      secim.isik = b.textContent.trim(); secim.isikKod = b.getAttribute('data-kod'); simWa(); simFoto();
     });
   });
+  /* Simülatör: hazır fotoğraf (en gerçekçi). Her desen için Gemini'nin ürettiği BEYAZ panelli fotoğraf img/sim/<desen>-beyaz.webp;
+     python araclar/sim_maske_uret.py ondan delik (-isik.png) ve panel (-panel.png) maskelerini çıkarır. Panel rengi ve ışık rengi
+     bu maskelerle boyanır (css "Simülatör hazır fotoğraf kipi"). Desen adı SIM_FOTO listesine eklenir; listede olmayan desende çizilen tavan. */
+  var SIM_FOTO = ['damla-30', 'selcuklu-lale-30', 'selcuklu-lale-60', 'selcuklu-rumi-60', 'anadolu-gunesi-30', 'anadolu-gunesi-60', 'lotus-30', 'lalezar-30', 'yonca-30', 'yonca-60', 'zenit-30', 'akustik-60', 'duz-petek-60'];
+  var simKatman = $('#sim-katman'), simFotoSira = 0;
+  var simUrl = function (ad) { return new URL('img/sim/' + ad, document.baseURI).href; };
+  // Görseli indirip çözer; çözülmeden gösterilen maske bir an boş (beyaz panel) görünüyordu
+  var simCoz = function (u) {
+    var im = new Image(); im.src = u;
+    return (im.decode ? im.decode() : new Promise(function (r) { im.onload = im.onerror = r; })).catch(function () {});
+  };
+  function simKatmanKur(k, d) {
+    k.setAttribute('data-desen', d);
+    k.style.setProperty('--m-panel', 'url("' + simUrl(d + '-panel.png') + '")');
+    k.style.setProperty('--m-isik', 'url("' + simUrl(d + '-isik.png') + '")');
+    k.querySelector('.sim-hazir').src = simUrl(d + '-beyaz.webp');
+  }
+  function simFoto() {
+    if (!simKatman || !sahne) return;
+    sahne.setAttribute('data-foto-renk', secim.renkKod);
+    sahne.setAttribute('data-foto-isik', secim.isikKod);
+    var d = secim.desen.id, fotolu = sahne.classList.contains('fotolu');
+    if (SIM_FOTO.indexOf(d) < 0) { sahne.classList.remove('fotolu'); simFotoSira++; return; }
+    if (fotolu && simKatman.getAttribute('data-desen') === d) return;
+    var sira = ++simFotoSira;
+    Promise.all([simCoz(simUrl(d + '-beyaz.webp')), simCoz(simUrl(d + '-panel.png')), simCoz(simUrl(d + '-isik.png'))]).then(function () {
+      if (sira !== simFotoSira) return;
+      if (!sahne.classList.contains('fotolu')) { simKatmanKur(simKatman, d); sahne.classList.add('fotolu'); return; }
+      // Yeni deseni eskisinin üstünde hazırla, çözülünce yumuşakça bindir, sonra eskisini kaldır
+      var eski = simKatman, yeni = eski.cloneNode(true);
+      yeni.removeAttribute('id'); yeni.classList.add('yeni');
+      simKatmanKur(yeni, d);
+      var img = yeni.querySelector('.sim-hazir');
+      var goster = function () {
+        if (sira !== simFotoSira) return;
+        eski.after(yeni); simKatman = yeni;
+        requestAnimationFrame(function () { requestAnimationFrame(function () { yeni.classList.remove('yeni'); }); });
+        setTimeout(function () { if (eski !== simKatman) eski.remove(); }, 500);
+      };
+      (img.decode ? img.decode() : Promise.resolve()).then(goster, goster);
+    });
+  }
   /* Simülatör: tavanımızı fotoğraftaki gri göbeğin dört köşesine perspektifle oturt (css "Tavan simülatörü" notu) */
   var simAlan = $('#sim-alan');
   var GOBEK = [[318, 118], [1681, 118], [1314, 482], [684, 482]], FOTO_W = 2000, FOTO_H = 1125, ALAN_W = 1400, ALAN_H = 1470;

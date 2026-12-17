@@ -464,3 +464,113 @@ select.girdi option{color:#0e1726;background:#fff}
 @media (min-width:2200px){html{zoom:1.15;--z:1.15}:root{--sar:min(1560px,100% - 80px)}}
 @media (min-width:3000px){html{zoom:1.5;--z:1.5}}
 @media (min-width:3600px){html{zoom:1.75;--z:1.75}}
+
+/* Simülatör hazır fotoğraf kipi (js/ana.js SIM_FOTO): beyaz panelli fotoğraf + araclar/sim_maske_uret.py maskeleri.
+   .sim-k-panel panel yüzeyini siyaha boyar (gölgeler kalır), .sim-k-isik delikteki ışığın rengini değiştirir,
+   .sim-k-kapali delikleri karartır. Maskeler fotoğrafla aynı biçimde (cover, 50% 30%) yerleşir. */
+.sim-katman{position:absolute;inset:0;pointer-events:none;transition:opacity .4s ease}
+.sim-katman.yeni{opacity:0}
+.sim-hazir{opacity:0;transition:opacity .45s ease;pointer-events:none}
+.sim-sahne.fotolu .sim-hazir{opacity:1}
+.sim-sahne.fotolu .sim-alan{visibility:hidden}
+.sim-sahne.fotolu .sim-renk{opacity:0}
+.sim-k{position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease;-webkit-mask:var(--mk) 50% 30%/cover no-repeat;mask:var(--mk) 50% 30%/cover no-repeat}
+.sim-sahne.fotolu .sim-k{visibility:visible}
+.sim-k-panel{--mk:var(--m-panel);background:#0a0a0a}
+.sim-k-isik,.sim-k-kapali{--mk:var(--m-isik)}
+.sim-k-kapali{background:#151515}
+.fotolu[data-foto-renk="siyah"] .sim-k-panel{opacity:.9}
+.fotolu[data-foto-isik="gunisigi"] .sim-k-isik{opacity:1;mix-blend-mode:color;background:#f4f4f2}
+.fotolu[data-foto-isik="soguk"] .sim-k-isik{opacity:1;mix-blend-mode:color;background:#c9ddff}
+.fotolu[data-foto-isik="mavi"] .sim-k-isik{opacity:1;mix-blend-mode:multiply;background:#5d93ff}
+.fotolu[data-foto-isik="kapali"] .sim-k-kapali{opacity:.92}
+
+/* =====================================================================
+   DÜZEN (D · Modern, 2026-12-17 sabitlendi) — renkler yukarıdaki değişkenlerden (kullanıcı: "renk değil, daha modern tasarım", 2026-12-17).
+   Havada kapsül menü, çerçeveli kahraman, dev numaralı başlıklar, bento ürün ızgarası, yana kayan koleksiyon,
+   yuvarlak "katman" bölümler, kaydırmaya bağlı hareket.
+   ===================================================================== */
+:root{--r:22px;--r2:14px;counter-reset:bolum}
+/* Menü: üstte yüzen kapsül */
+:root .ust,:root .ust.dolu{top:10px;left:50%;right:auto;width:min(1240px,calc(100% - 20px));transform:translateX(-50%);border-radius:999px;
+ background:rgb(var(--zemin-rgb)/.72);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 1px var(--cizgi),0 18px 40px -24px rgb(0 0 0/.35)}
+:root .ust:not(.dolu){--on:inherit;--metin:inherit;--ana-bg:inherit;--ana-yazi:inherit;color:var(--metin)}
+:root .ust:not(.dolu) .logo{--logo-mavi:inherit;--logo-gri:inherit}
+:root .ust:not(.dolu):not(:focus-within){transform:translate(-50%,-140%)}
+:root .ust-ic{width:auto;height:60px;padding:0 8px 0 20px}
+:root .ust .logo-svg{height:34px;width:auto}
+:root .menu{background:none;box-shadow:none;margin-inline:auto}
+:root .ust-eylem{margin-left:0}
+:root .mobil-menu{top:80px}
+/* Kahraman: tam ekran (köşesiz, kenardan kenara), aydınlık tam arka plan görseli ve iki sütun içerik */
+:root .kahraman{margin:0;border-radius:0;min-height:calc(100svh / var(--z,1))}
+:root .kahraman:after{background:radial-gradient(62% 68% at 18% 76%,rgb(12 13 16/.54) 0%,rgb(12 13 16/.24) 54%,transparent 88%),linear-gradient(180deg,transparent 0%,transparent 56%,rgb(12 13 16/.38) 100%)}
+:root .kahraman-ic{padding:112px 0 82px;width:var(--sar)}
+:root .kahraman h1 em{text-shadow:none}
+:root .kahraman h1{font-size:clamp(40px,6.2vw,104px);max-width:12ch;font-weight:700;letter-spacing:-.058em;line-height:.92;text-shadow:0 0 2px rgb(0 0 0/.45),0 2px 14px rgb(0 0 0/.6),0 0 38px rgb(0 0 0/.5)}
+:root .kahraman h1 em{background:none;color:#f3d8a3;-webkit-text-fill-color:#f3d8a3}
+:root .kahraman .rozet{justify-self:start;background:rgb(14 14 17/.5);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2)}
+:root .kahraman-sayac{justify-self:start;background:rgb(14 14 17/.58);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2),0 10px 26px -14px rgb(0 0 0/.45)}
+:root .kahraman-alt{margin-top:28px;gap:8px;background:none;box-shadow:none;border-radius:0;overflow:visible}
+:root .kahraman-alt div{border-radius:18px;background:rgb(14 14 17/.54);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+@media (min-width:1080px){
+ :root .kahraman-ic{padding:118px 0 82px}
+}
+/* Dev, numaralı bölüm başlıkları */
+:root .bolum-baslik{margin-bottom:56px}
+:root .bolum-baslik h2{font-size:clamp(40px,6.4vw,96px);max-width:13ch;font-weight:700;letter-spacing:-.055em;line-height:.95;margin-top:22px}
+:root #iletisim .bolum-baslik h2{font-size:clamp(32px,4vw,56px)!important}
+:root .bolum-baslik p{font-size:18px}
+:root .ust-yazi{letter-spacing:.12em;font-size:12.5px;color:var(--soluk)}
+:root .ust-yazi:before{counter-increment:bolum;content:counter(bolum,decimal-leading-zero);width:auto;height:auto;background:none;opacity:1;color:var(--altin-yazi);font-weight:700;letter-spacing:0;padding:3px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px currentColor}
+:root .kahraman .ust-yazi:before,:root .teklif-kart .ust-yazi:before,:root .ofis-kart .ust-yazi:before{counter-increment:none;content:"";width:8px;height:8px;padding:0;border-radius:50%;background:currentColor;box-shadow:none}
+/* Bölümler üst üste binen yuvarlak katmanlar */
+:root #koleksiyon,:root #hesapla,:root #yorumlar{margin:0 10px;border-radius:40px;background:var(--kart);padding-top:110px!important}
+:root #simulator{margin:0 10px;border-radius:40px;background:#0f0f10!important;--on:255 255 255;--metin:#f2efe9;--soluk:#bdb8b0;--soluk2:#8f8b84;--kart:#1a1a1b;--cizgi:rgb(255 255 255/.09);--cizgi2:rgb(255 255 255/.16);--altin-yazi:#e3c998;--ana-bg:#f2efe9;--ana-yazi:#141414;color:var(--metin)}
+:root[data-tema=gece] #koleksiyon,:root[data-tema=gece] #hesapla,:root[data-tema=gece] #yorumlar{background:#141415}
+:root .bolum{padding:130px 0}
+@media (max-width:640px){:root .bolum{padding:84px 0}:root #koleksiyon,:root #hesapla,:root #yorumlar{padding-top:84px!important;border-radius:28px}:root #simulator{border-radius:28px}}
+/* Marka şeridi: bant yerine sade akış */
+:root .markalar{background:none;border:0;padding:40px 0 10px}
+:root .m-kart{height:60px;border-radius:999px;box-shadow:0 0 0 1px var(--cizgi)}
+/* Ürünler: bento ızgara */
+:root .grup{border-radius:var(--r)}
+:root .grup-ic{padding:26px}
+:root .grup h3{font-size:clamp(22px,2vw,30px);letter-spacing:-.035em}
+@media (min-width:1080px){
+ :root .gruplar{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:270px;gap:12px}
+ :root .gruplar>.grup{min-height:0;grid-column:auto;grid-row:auto}
+ :root .gruplar>.grup:nth-child(1){grid-column:1/3;grid-row:1/3}
+ :root .gruplar>.grup:nth-child(2){grid-column:3;grid-row:1/3}
+ :root .gruplar>.grup:nth-child(3){grid-column:4;grid-row:1}
+ :root .gruplar>.grup:nth-child(4){grid-column:4;grid-row:2}
+ :root .gruplar>.grup:nth-child(5){grid-column:1/3;grid-row:3}
+ :root .gruplar>.grup:nth-child(6){grid-column:3/5;grid-row:3}
+ :root .gruplar>.grup:nth-child(3) p,:root .gruplar>.grup:nth-child(4) p,
+ :root .gruplar>.grup:nth-child(3) .etiketler,:root .gruplar>.grup:nth-child(4) .etiketler{display:none}
+ :root .gruplar>.grup:nth-child(1) h3{font-size:44px}
+}
+/* Koleksiyon: mevcut tasarımdaki gibi alt alta saran çok sütunlu ızgara (yana kaydırmasız) */
+:root .model{border-radius:var(--r);background:var(--zemin);box-shadow:inset 0 0 0 1px var(--cizgi)}
+:root .model-bilgi h3{font-size:22px;letter-spacing:-.03em}
+:root .ozellikler{margin-top:40px}
+/* Showroom, kutular */
+:root .mozaik{gap:10px}
+:root .kutu,:root .teklif-kart,:root .ofis-kart{border-radius:28px}
+:root .sim-sahne{border-radius:24px}
+/* Görünme: bulanıktan netleşerek */
+:root .belir{opacity:0;transform:translateY(48px) scale(.985);filter:blur(8px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1),filter 1s cubic-bezier(.16,1,.3,1)}
+:root .belir.gorundu{opacity:1;transform:none;filter:none}
+/* Kaydırmaya bağlı hareket (destekleyen tarayıcılarda) */
+@supports (animation-timeline:view()){
+ @media (prefers-reduced-motion:no-preference){
+  :root .kahraman-gorsel{animation:m-paralaks linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+  :root .grup img,:root .mozaik img{animation:m-yaklas linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+  :root .bolum-baslik h2{animation:m-kay linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
+ }
+}
+@keyframes m-paralaks{to{transform:scale(1.18) translateY(8%)}}
+@keyframes m-yaklas{from{transform:scale(1.18)}to{transform:scale(1)}}
+@keyframes m-kay{from{opacity:.15;transform:translateX(-4%)}to{opacity:1;transform:none}}
+/* Alt bilgi: dev marka yazısı denendi, kullanıcı istemedi (2026-12-17) */
+:root .alt{background:none;border-top:1px solid var(--cizgi)}
