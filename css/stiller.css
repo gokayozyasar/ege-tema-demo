@@ -121,3 +121,108 @@
 [data-stil=desen] .alt{background:#13262b;color:#b7c1bd;--metin:#efe7d8;--cizgi:rgb(239 231 216/.12);--logo-mavi:#4aa8e0;--logo-gri:#e6e8eb}
 [data-stil=desen] .alt-cubuk .yol{background:#13262b;color:#f3ede2}
 [data-stil=desen][data-tema=gece] .alt-cubuk .yol{background:#e2c48e;color:#13262b}
+
+/* =====================================================================
+   D · MODERN — renkler mevcut tasarımla aynı; değişen DÜZEN (kullanıcı: "renk değil, daha modern tasarım", 2026-12-17).
+   Havada kapsül menü, çerçeveli kahraman, dev numaralı başlıklar, bento ürün ızgarası, yana kayan koleksiyon,
+   yuvarlak "katman" bölümler, kaydırmaya bağlı hareket, dev alt bilgi yazısı.
+   ===================================================================== */
+[data-stil=modern]{--r:22px;--r2:14px;counter-reset:bolum}
+/* Menü: üstte yüzen kapsül */
+[data-stil=modern] .ust,[data-stil=modern] .ust.dolu{top:10px;left:50%;right:auto;width:min(1240px,calc(100% - 20px));transform:translateX(-50%);border-radius:999px;
+ background:rgb(var(--zemin-rgb)/.72);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 1px var(--cizgi),0 18px 40px -24px rgb(0 0 0/.35)}
+[data-stil=modern] .ust:not(.dolu){--on:inherit;--metin:inherit;--ana-bg:inherit;--ana-yazi:inherit;color:var(--metin)}
+[data-stil=modern] .ust:not(.dolu) .logo{--logo-mavi:inherit;--logo-gri:inherit}
+[data-stil=modern] .ust-ic{width:auto;height:60px;padding:0 8px 0 20px}
+[data-stil=modern] .ust .logo-svg{height:34px;width:auto}
+[data-stil=modern] .menu{background:none;box-shadow:none;margin-inline:auto}
+[data-stil=modern] .ust-eylem{margin-left:0}
+[data-stil=modern] .mobil-menu{top:80px}
+/* Kahraman: kenardan boşluklu, yuvarlak çerçeve; içerik iki sütun */
+[data-stil=modern] .kahraman{margin:82px 10px 0;border-radius:28px;min-height:calc((100svh - 92px) / var(--z,1))}
+[data-stil=modern] .kahraman:after{background:linear-gradient(180deg,rgb(10 10 11/.25) 0%,rgb(10 10 11/.05) 35%,rgb(10 10 11/.7) 75%,rgb(10 10 11/.9) 100%)}
+[data-stil=modern] .kahraman-ic{padding:90px 0 36px;width:calc(100% - 56px)}
+[data-stil=modern] .kahraman h1{font-size:clamp(44px,7vw,124px);max-width:11ch;font-weight:700;letter-spacing:-.058em;line-height:.92}
+[data-stil=modern] .kahraman h1 em{background:none;color:#e9cf9c;-webkit-text-fill-color:#e9cf9c}
+[data-stil=modern] .kahraman .rozet{background:rgb(255 255 255/.1);backdrop-filter:blur(10px)}
+[data-stil=modern] .kahraman-alt{margin-top:28px;gap:8px;background:none;box-shadow:none;border-radius:0;overflow:visible}
+[data-stil=modern] .kahraman-alt div{border-radius:18px;background:rgb(255 255 255/.08);box-shadow:inset 0 0 0 1px rgb(255 255 255/.14);backdrop-filter:blur(16px)}
+@media (min-width:1080px){
+ [data-stil=modern] .kahraman{margin:84px 16px 0}
+ [data-stil=modern] .kahraman-ic{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:56px;align-items:end;padding-bottom:48px;width:calc(100% - 96px)}
+ [data-stil=modern] .kahraman-ic>*{grid-column:1}
+ [data-stil=modern] .kahraman-alt{grid-column:2;grid-row:1/span 4;grid-template-columns:1fr;margin:0;align-self:end}
+ [data-stil=modern] .kahraman-alt div{padding:16px 20px}
+}
+/* Dev, numaralı bölüm başlıkları */
+[data-stil=modern] .bolum-baslik{margin-bottom:56px}
+[data-stil=modern] .bolum-baslik h2{font-size:clamp(40px,6.4vw,96px);max-width:13ch;font-weight:700;letter-spacing:-.055em;line-height:.95;margin-top:22px}
+[data-stil=modern] #iletisim .bolum-baslik h2{font-size:clamp(32px,4vw,56px)!important}
+[data-stil=modern] .bolum-baslik p{font-size:18px}
+[data-stil=modern] .ust-yazi{letter-spacing:.12em;font-size:12.5px;color:var(--soluk)}
+[data-stil=modern] .ust-yazi:before{counter-increment:bolum;content:counter(bolum,decimal-leading-zero);width:auto;height:auto;background:none;opacity:1;color:var(--altin-yazi);font-weight:700;letter-spacing:0;padding:3px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px currentColor}
+[data-stil=modern] .kahraman .ust-yazi:before,[data-stil=modern] .teklif-kart .ust-yazi:before,[data-stil=modern] .ofis-kart .ust-yazi:before{counter-increment:none;content:"";width:8px;height:8px;padding:0;border-radius:50%;background:currentColor;box-shadow:none}
+/* Bölümler üst üste binen yuvarlak katmanlar */
+[data-stil=modern] #koleksiyon,[data-stil=modern] #hesapla,[data-stil=modern] #yorumlar{margin:0 10px;border-radius:40px;background:var(--kart);padding-top:110px!important}
+[data-stil=modern] #simulator{margin:0 10px;border-radius:40px;background:#0f0f10!important;--on:255 255 255;--metin:#f2efe9;--soluk:#bdb8b0;--soluk2:#8f8b84;--kart:#1a1a1b;--cizgi:rgb(255 255 255/.09);--cizgi2:rgb(255 255 255/.16);--altin-yazi:#e3c998;--ana-bg:#f2efe9;--ana-yazi:#141414;color:var(--metin)}
+[data-stil=modern][data-tema=gece] #koleksiyon,[data-stil=modern][data-tema=gece] #hesapla,[data-stil=modern][data-tema=gece] #yorumlar{background:#141415}
+[data-stil=modern] .bolum{padding:130px 0}
+@media (max-width:640px){[data-stil=modern] .bolum{padding:84px 0}[data-stil=modern] #koleksiyon,[data-stil=modern] #hesapla,[data-stil=modern] #yorumlar{padding-top:84px!important;border-radius:28px}[data-stil=modern] #simulator{border-radius:28px}}
+/* Marka şeridi: bant yerine sade akış */
+[data-stil=modern] .markalar{background:none;border:0;padding:40px 0 10px}
+[data-stil=modern] .m-kart{height:60px;border-radius:999px;box-shadow:0 0 0 1px var(--cizgi)}
+/* Ürünler: bento ızgara */
+[data-stil=modern] .grup{border-radius:var(--r)}
+[data-stil=modern] .grup-ic{padding:26px}
+[data-stil=modern] .grup h3{font-size:clamp(22px,2vw,30px);letter-spacing:-.035em}
+@media (min-width:1080px){
+ [data-stil=modern] .gruplar{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:270px;gap:12px}
+ [data-stil=modern] .gruplar>.grup{min-height:0;grid-column:auto;grid-row:auto}
+ [data-stil=modern] .gruplar>.grup:nth-child(1){grid-column:1/3;grid-row:1/3}
+ [data-stil=modern] .gruplar>.grup:nth-child(2){grid-column:3;grid-row:1/3}
+ [data-stil=modern] .gruplar>.grup:nth-child(3){grid-column:4;grid-row:1}
+ [data-stil=modern] .gruplar>.grup:nth-child(4){grid-column:4;grid-row:2}
+ [data-stil=modern] .gruplar>.grup:nth-child(5){grid-column:1/3;grid-row:3}
+ [data-stil=modern] .gruplar>.grup:nth-child(6){grid-column:3/5;grid-row:3}
+ [data-stil=modern] .gruplar>.grup:nth-child(3) p,[data-stil=modern] .gruplar>.grup:nth-child(4) p,
+ [data-stil=modern] .gruplar>.grup:nth-child(3) .etiketler,[data-stil=modern] .gruplar>.grup:nth-child(4) .etiketler{display:none}
+ [data-stil=modern] .gruplar>.grup:nth-child(1) h3{font-size:44px}
+}
+/* Koleksiyon: yana kayan şerit */
+[data-stil=modern] .koleksiyon{flex-wrap:nowrap;justify-content:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:rgb(var(--on)/.25) transparent;overscroll-behavior-x:contain}
+[data-stil=modern] .koleksiyon>.model{flex:none;width:clamp(230px,23vw,320px);scroll-snap-align:start}
+[data-stil=modern] .model{border-radius:var(--r);background:var(--zemin);box-shadow:none}
+[data-stil=modern] .model-bilgi h3{font-size:22px;letter-spacing:-.03em}
+.kol-ok{display:none}
+[data-stil=modern] .kol-ok{display:flex;gap:8px}
+.kol-ok button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;color:var(--metin);background:rgb(var(--on)/.06);box-shadow:inset 0 0 0 1px var(--cizgi);transition:background .2s,transform .2s}
+.kol-ok button:hover{background:var(--ana-bg);color:var(--ana-yazi)}
+.kol-ok button:first-child svg{transform:scaleX(-1)}
+[data-stil=modern] .ozellikler{margin-top:40px}
+/* Showroom, kutular */
+[data-stil=modern] .mozaik{gap:10px}
+[data-stil=modern] .kutu,[data-stil=modern] .teklif-kart,[data-stil=modern] .ofis-kart{border-radius:28px}
+[data-stil=modern] .sim-sahne{border-radius:24px}
+/* Görünme: bulanıktan netleşerek */
+[data-stil=modern] .belir{opacity:0;transform:translateY(48px) scale(.985);filter:blur(8px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1),filter 1s cubic-bezier(.16,1,.3,1)}
+[data-stil=modern] .belir.gorundu{opacity:1;transform:none;filter:none}
+/* Kaydırmaya bağlı hareket (destekleyen tarayıcılarda) */
+@supports (animation-timeline:view()){
+ @media (prefers-reduced-motion:no-preference){
+  [data-stil=modern] .kahraman-gorsel img{animation:m-paralaks linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+  [data-stil=modern] .grup img,[data-stil=modern] .mozaik img{animation:m-yaklas linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+  [data-stil=modern] .bolum-baslik h2{animation:m-kay linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
+ }
+}
+@keyframes m-paralaks{to{transform:scale(1.18) translateY(8%)}}
+@keyframes m-yaklas{from{transform:scale(1.18)}to{transform:scale(1)}}
+@keyframes m-kay{from{opacity:.15;transform:translateX(-4%)}to{opacity:1;transform:none}}
+/* Alt bilgi: dev marka yazısı */
+[data-stil=modern] .alt{position:relative;overflow:hidden;background:none;border:0;padding-bottom:calc(120px + 15vw)}
+[data-stil=modern] .alt:after{content:"EGE TEMA";position:absolute;left:50%;bottom:70px;transform:translateX(-50%);font-size:19vw;font-weight:800;letter-spacing:-.06em;line-height:.8;white-space:nowrap;color:rgb(var(--on)/.07);pointer-events:none}
+@media (max-width:640px){[data-stil=modern] .alt:after{bottom:96px}}
+@media (max-width:640px){
+ [data-stil=modern] .kol-ok{display:none}
+ [data-stil=modern] .kahraman:after{background:linear-gradient(180deg,rgb(10 10 11/.45) 0%,rgb(10 10 11/.5) 40%,rgb(10 10 11/.85) 75%,rgb(10 10 11/.95) 100%)}
+ [data-stil=modern] .koleksiyon>.model{width:72vw}
+}

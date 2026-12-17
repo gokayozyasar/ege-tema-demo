@@ -105,7 +105,8 @@
     { id: '', ad: 'Mevcut', not: 'Şimdiki tasarım', renk: 'linear-gradient(135deg,#f5f3ef 50%,#c9a46a 50%)' },
     { id: 'galeri', ad: 'A · Galeri', not: 'Açık taş, ince çizgi, köşesiz', renk: 'linear-gradient(135deg,#f4f2ee 50%,#151515 50%)' },
     { id: 'isik', ad: 'B · Işık', not: 'Koyu sahne, parlayan desenler', renk: 'radial-gradient(circle,#f6c477 25%,#0b0b0c 70%)' },
-    { id: 'desen', ad: 'C · Desen evi', not: 'Petrol yeşili, krem, pirinç', renk: 'linear-gradient(135deg,#13262b 50%,#d7bd8c 50%)' }
+    { id: 'desen', ad: 'C · Desen evi', not: 'Petrol yeşili, krem, pirinç', renk: 'linear-gradient(135deg,#13262b 50%,#d7bd8c 50%)' },
+    { id: 'modern', ad: 'D · Modern', not: 'Aynı renkler, yeni düzen', renk: 'conic-gradient(#17171a 0 25%,#f5f3ef 0 50%,#c9a46a 0 75%,#ece8e1 0)' }
   ];
   var sim = document.getElementById('simulator'), simYer = sim && document.createComment('simulator');
   if (sim) sim.parentNode.insertBefore(simYer, sim);
@@ -142,4 +143,13 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { liste.hidden = true; ac.setAttribute('aria-expanded', 'false'); } });
   document.body.appendChild(kap);
   stilUygula(d.getAttribute('data-stil') || '');
+
+  /* Yana kayan koleksiyon okları (D · Modern) */
+  var kol = document.getElementById('koleksiyon-liste');
+  document.querySelectorAll('.kol-ok button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = kol && kol.querySelector('.model:not([hidden])');
+      if (m) kol.scrollBy({ left: (+b.getAttribute('data-yon')) * (m.offsetWidth + 14) * 2, behavior: 'smooth' });
+    });
+  });
 })();
