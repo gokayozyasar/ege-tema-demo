@@ -1,0 +1,121 @@
+/* Ege Tema Yapı · tasarım denemeleri (geçici). <html data-stil="galeri|isik|desen">; yoksa mevcut tasarım.
+   Seçim: sağ alttaki "Tasarım" düğmesi ya da ?stil=galeri|isik|desen|mevcut. Karar verilince seçilen yön site.css'e
+   taşınır, bu dosya ve js/site.js'teki "Tasarım seçici" bölümü silinir. */
+
+/* ---------- Seçici ---------- */
+.stil-sec{position:fixed;right:16px;bottom:max(84px,calc(env(safe-area-inset-bottom) + 72px));z-index:60;font-family:inherit}
+.stil-sec>button{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:0;border-radius:999px;cursor:pointer;font-size:14px;font-weight:650;color:#16110a;background:#e9cf9c;box-shadow:0 12px 30px -10px rgb(0 0 0/.55)}
+.stil-sec>button b{font-weight:800}
+.stil-liste{position:absolute;right:0;bottom:52px;width:260px;padding:8px;border-radius:16px;background:#141414;color:#f1ece3;box-shadow:0 24px 60px -20px rgb(0 0 0/.7),inset 0 0 0 1px rgb(255 255 255/.08)}
+.stil-liste[hidden]{display:none}
+.stil-liste p{margin:6px 10px 8px;font-size:12px;color:#a8a296;line-height:1.4}
+.stil-liste button{display:grid;grid-template-columns:28px 1fr;align-items:center;gap:2px 10px;width:100%;padding:10px;border:0;border-radius:10px;background:none;color:inherit;text-align:left;cursor:pointer;font-size:14.5px;font-weight:650}
+.stil-liste button small{grid-column:2;font-size:12px;font-weight:500;color:#a8a296}
+.stil-liste button i{grid-row:span 2;width:28px;height:28px;border-radius:8px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.15)}
+.stil-liste button:hover{background:rgb(255 255 255/.06)}
+.stil-liste button[aria-pressed=true]{background:rgb(233 207 156/.14);box-shadow:inset 0 0 0 1px rgb(233 207 156/.4)}
+@media (max-width:640px){.stil-sec{right:12px}.stil-sec>button{height:38px;padding:0 13px;font-size:13px}}
+@media print{.stil-sec{display:none}}
+
+/* =====================================================================
+   A · GALERİ — açık taş, köşesiz, ince çizgi, hafif başlıklar (Arktura / Kvadrat havası)
+   ===================================================================== */
+[data-stil=galeri]{--r:2px;--r2:2px;--kart-golge:none}
+[data-stil=galeri][data-tema=gunduz]{--zemin:#f4f2ee;--zemin-rgb:244 242 238;--zemin2:#ebe7e0;--kart:#faf9f6;--metin:#151515;--soluk:#55534f;--soluk2:#8b8882;--on:21 21 21;--ana-bg:#151515;--ana-yazi:#f4f2ee}
+[data-stil=galeri][data-tema=gece]{--zemin:#111110;--zemin-rgb:17 17 16;--zemin2:#161615;--kart:#1a1a19;--metin:#efebe4;--soluk:#aaa59c;--soluk2:#76726b;--ana-bg:#efebe4;--ana-yazi:#111110}
+[data-stil=galeri] h1,[data-stil=galeri] h2{font-weight:300;letter-spacing:-.04em}
+[data-stil=galeri] .kahraman h1{font-weight:300;letter-spacing:-.05em}
+[data-stil=galeri] .kahraman h1 em{background:none;color:#e8d2a6;-webkit-text-fill-color:#e8d2a6}
+[data-stil=galeri] .kahraman:after{background:linear-gradient(180deg,rgb(10 10 10/.45) 0%,rgb(10 10 10/.15) 35%,rgb(10 10 10/.75) 100%),linear-gradient(90deg,rgb(10 10 10/.6),transparent 70%)}
+[data-stil=galeri] .kahraman-alt{border-radius:0;background:rgb(255 255 255/.18)}
+[data-stil=galeri] .kahraman-alt div{background:rgb(10 10 10/.55)}
+[data-stil=galeri] .kahraman-alt b{font-weight:300;letter-spacing:-.03em}
+[data-stil=galeri] .rozet,[data-stil=galeri] .kahraman .rozet{border-radius:0;background:none;box-shadow:none;padding:0;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+[data-stil=galeri] .rozet .nokta{display:none}
+[data-stil=galeri] .menu{background:none;box-shadow:none;gap:6px}
+[data-stil=galeri] .menu a{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;border-radius:0;padding:8px 10px}
+[data-stil=galeri] .menu a:hover{background:none;box-shadow:inset 0 -1px 0 currentColor}
+[data-stil=galeri] .ikon-dugme{border-radius:0}
+[data-stil=galeri] .dugme{border-radius:0;height:48px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+[data-stil=galeri] .dugme-ana,[data-stil=galeri] .dugme-ana:hover{box-shadow:none;transform:none}
+[data-stil=galeri] .dugme-altin{background:#f4f2ee;color:#151515;box-shadow:none}
+[data-stil=galeri] .dugme-cam{background:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px rgb(var(--on)/.55)}
+[data-stil=galeri] .dugme-wa{background:none;color:var(--metin);box-shadow:inset 0 0 0 1px rgb(var(--on)/.55)}
+[data-stil=galeri] .kahraman .dugme-wa{color:#fff}
+[data-stil=galeri] .bolum{padding:140px 0}
+[data-stil=galeri] .grup{border-radius:0}
+[data-stil=galeri] .grup h3{font-weight:400;letter-spacing:-.03em;font-size:28px}
+[data-stil=galeri] .grup-ok,[data-stil=galeri] .etiketler span{border-radius:0}
+[data-stil=galeri] .gruplar,[data-stil=galeri] .koleksiyon,[data-stil=galeri] .mozaik{gap:2px}
+[data-stil=galeri] .koleksiyon>.model{width:calc((100% - (var(--sut) - 1) * 2px) / var(--sut))}
+[data-stil=galeri] .model,[data-stil=galeri] .kutu,[data-stil=galeri] .arti,[data-stil=galeri] .yorum-kart,[data-stil=galeri] .ofis-kart,[data-stil=galeri] .kn-kart{box-shadow:inset 0 0 0 1px var(--cizgi)}
+[data-stil=galeri] .model-desen{background:#e9e2d4}
+[data-stil=galeri][data-tema=gece] .model-desen{background:#d8cdb8}
+[data-stil=galeri] .model-desen i{filter:none}
+[data-stil=galeri] .model-bilgi h3{font-weight:500}
+[data-stil=galeri] .filtre,[data-stil=galeri] .filtre button,[data-stil=galeri] .secenekler button,[data-stil=galeri] .desen-sec button,[data-stil=galeri] .girdi,[data-stil=galeri] .sonuc-kpi,[data-stil=galeri] .google-ozet,[data-stil=galeri] .g-logo,[data-stil=galeri] .daha-google,[data-stil=galeri] .mozaik figcaption,[data-stil=galeri] .ofis-foto,[data-stil=galeri] .ofis-foto figcaption,[data-stil=galeri] .kn-dugme,[data-stil=galeri] .yr-dugme,[data-stil=galeri] .m-kart{border-radius:0}
+[data-stil=galeri] .arti-ikon{border-radius:0;background:none}
+[data-stil=galeri] .m-kart{box-shadow:none}
+[data-stil=galeri] .markalar{background:var(--zemin)}
+[data-stil=galeri] .alt-cubuk{border-radius:0;padding:0;gap:0}
+[data-stil=galeri] .alt-cubuk a{border-radius:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+
+/* =====================================================================
+   B · IŞIK — koyu sahne, ışıkla parlayan desenler, simülatör en üstte (otel lobisi / lüks aydınlatma)
+   Gündüz düğmesi burada sahneyi biraz açar; zemin koyu kalır.
+   ===================================================================== */
+[data-stil=isik]{--zemin:#09090a;--zemin-rgb:9 9 10;--zemin2:#0f0f10;--kart:#141414;--metin:#f3eee5;--soluk:#b1aa9e;--soluk2:#7d776d;--on:255 255 255;
+ --altin-yazi:#e2c189;--mavi-yazi:#e2c189;--ana-bg:#e2c189;--ana-yazi:#16110a;--kart-golge:0 30px 60px -34px rgb(0 0 0/.9);
+ --harita-filtre:invert(.9) hue-rotate(180deg) saturate(.8) contrast(.9);--logo-mavi:#3a97cf;--logo-gri:#b4b8bd;color-scheme:dark}
+[data-stil=isik][data-tema=gunduz]{--zemin:#1a1917;--zemin-rgb:26 25 23;--zemin2:#211f1c;--kart:#262421}
+[data-stil=isik] .kahraman h1{font-weight:800}
+[data-stil=isik] .kahraman h1 em{text-shadow:none;filter:drop-shadow(0 0 28px rgb(233 189 108/.45))}
+[data-stil=isik] .dugme-altin,[data-stil=isik] .dugme-ana{box-shadow:0 0 0 1px rgb(255 230 180/.35),0 10px 40px -8px rgb(226 193 137/.65)}
+[data-stil=isik] .ust-yazi{color:#e2c189}
+[data-stil=isik] .bolum-baslik h2{font-weight:750}
+[data-stil=isik] #simulator{background:radial-gradient(70% 60% at 50% 0%,rgb(226 160 80/.14),transparent 70%),var(--zemin)!important}
+[data-stil=isik] .sim-sahne{box-shadow:0 40px 120px -40px rgb(233 170 90/.45),0 0 0 1px rgb(255 220 160/.12)}
+[data-stil=isik] .model{background:#121212;box-shadow:inset 0 0 0 1px rgb(255 255 255/.06)}
+[data-stil=isik] .model-desen{background:radial-gradient(58% 58% at 50% 50%,#ffe2ad 0%,#f0b866 38%,#8a5420 72%,#1c1208 100%)}
+[data-stil=isik] .model-desen i{background:#0c0c0c;filter:drop-shadow(0 0 18px rgb(255 200 120/.35))}
+[data-stil=isik] .model:hover .model-desen{background:radial-gradient(66% 66% at 50% 50%,#fff0cf 0%,#f6c477 42%,#9a5f24 74%,#1c1208 100%)}
+[data-stil=isik] .model-dene{color:#e2c189}
+[data-stil=isik] .grup:hover{box-shadow:0 30px 80px -30px rgb(233 170 90/.4)}
+[data-stil=isik] .markalar{background:#0d0d0e}
+[data-stil=isik] .ozellik svg,[data-stil=isik] .bilgi-satir svg{color:#e2c189}
+[data-stil=isik] .alt-cubuk{background:rgb(9 9 10/.85)}
+
+/* =====================================================================
+   C · DESEN EVİ — petrol yeşili ve krem, pirinç vurgu, desen süslemeleri (butik tasarım markası)
+   ===================================================================== */
+[data-stil=desen]{--r:8px;--r2:6px}
+[data-stil=desen][data-tema=gunduz]{--zemin:#f3ede2;--zemin-rgb:243 237 226;--zemin2:#e9e0cf;--kart:#fbf8f1;--metin:#13262b;--soluk:#4a5d5f;--soluk2:#7e8b88;--on:19 38 43;
+ --altin-yazi:#8a6428;--mavi-yazi:#8a6428;--ana-bg:#13262b;--ana-yazi:#f3ede2;--kart-golge:0 1px 2px rgb(19 38 43/.05),0 18px 40px -26px rgb(19 38 43/.35)}
+[data-stil=desen][data-tema=gece]{--zemin:#0e1f23;--zemin-rgb:14 31 35;--zemin2:#12282d;--kart:#163036;--metin:#efe7d8;--soluk:#b7c1bd;--soluk2:#7f908d;--on:239 231 216;
+ --altin-yazi:#e2c48e;--mavi-yazi:#e2c48e;--ana-bg:#e2c48e;--ana-yazi:#13262b}
+[data-stil=desen] .kahraman{background:#0e1f23}
+[data-stil=desen] .kahraman:after{background:linear-gradient(180deg,rgb(14 31 35/.55) 0%,rgb(14 31 35/.3) 30%,rgb(14 31 35/.85) 72%,rgb(14 31 35/.97) 100%),linear-gradient(90deg,rgb(14 31 35/.8) 0%,rgb(14 31 35/.3) 60%,transparent 85%)}
+[data-stil=desen] .kahraman-alt div{background:rgb(14 31 35/.78)}
+[data-stil=desen] .kahraman h1 em{background:linear-gradient(100deg,#f2dcb0,#c8a56a 50%,#f2dcb0);-webkit-background-clip:text;background-clip:text}
+[data-stil=desen] h1,[data-stil=desen] h2{font-weight:650;letter-spacing:-.035em}
+/* Üst yazı: çizgi yerine küçük bir Selçuklu yıldızı */
+[data-stil=desen] .ust-yazi{letter-spacing:.08em;text-transform:none;font-size:14px;font-weight:650}
+[data-stil=desen] .ust-yazi:before{width:20px;height:20px;opacity:1;background:currentColor;-webkit-mask:url(../img/desen/anadolu-gunesi-30.png) center/contain no-repeat;mask:url(../img/desen/anadolu-gunesi-30.png) center/contain no-repeat}
+/* Koleksiyon bölümü: arkada çok silik bir desen dokusu */
+[data-stil=desen] #koleksiyon{position:relative;isolation:isolate;background:var(--zemin2);padding-top:110px!important}
+[data-stil=desen] #koleksiyon:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.06;background:var(--metin);-webkit-mask:url(../img/desen/selcuklu-lale-30.png) 0 0/150px 150px repeat;mask:url(../img/desen/selcuklu-lale-30.png) 0 0/150px 150px repeat}
+[data-stil=desen] .model-desen{background:#efe7d8}
+[data-stil=desen] .model-desen i{background:#13262b;filter:none}
+[data-stil=desen] .model:nth-child(4n+2) .model-desen,[data-stil=desen] .model:nth-child(4n+3) .model-desen{background:#d7bd8c}
+[data-stil=desen][data-tema=gece] .model-desen{background:#d7bd8c}
+[data-stil=desen][data-tema=gece] .model:nth-child(4n+2) .model-desen,[data-stil=desen][data-tema=gece] .model:nth-child(4n+3) .model-desen{background:#efe7d8}
+[data-stil=desen] .model-bilgi h3{font-weight:700}
+[data-stil=desen] .model-olcu span{color:var(--altin-yazi)}
+[data-stil=desen] .dugme-altin{background:#d7bd8c;color:#13262b;box-shadow:none}
+[data-stil=desen] .rozet{color:#e2c48e;background:rgb(200 165 106/.14);box-shadow:inset 0 0 0 1px rgb(200 165 106/.4)}
+[data-stil=desen] .markalar{background:#13262b;border-color:#13262b}
+[data-stil=desen] .markalar-baslik{color:#c9bfae}
+[data-stil=desen] .arti-ikon,[data-stil=desen] .avatar{background:rgb(200 165 106/.16)}
+[data-stil=desen] .alt{background:#13262b;color:#b7c1bd;--metin:#efe7d8;--cizgi:rgb(239 231 216/.12);--logo-mavi:#4aa8e0;--logo-gri:#e6e8eb}
+[data-stil=desen] .alt-cubuk .yol{background:#13262b;color:#f3ede2}
+[data-stil=desen][data-tema=gece] .alt-cubuk .yol{background:#e2c48e;color:#13262b}
