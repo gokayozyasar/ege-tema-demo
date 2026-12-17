@@ -125,7 +125,7 @@
 /* =====================================================================
    D · MODERN — renkler mevcut tasarımla aynı; değişen DÜZEN (kullanıcı: "renk değil, daha modern tasarım", 2026-12-17).
    Havada kapsül menü, çerçeveli kahraman, dev numaralı başlıklar, bento ürün ızgarası, yana kayan koleksiyon,
-   yuvarlak "katman" bölümler, kaydırmaya bağlı hareket, dev alt bilgi yazısı.
+   yuvarlak "katman" bölümler, kaydırmaya bağlı hareket.
    ===================================================================== */
 [data-stil=modern]{--r:22px;--r2:14px;counter-reset:bolum}
 /* Menü: üstte yüzen kapsül */
@@ -217,10 +217,8 @@
 @keyframes m-paralaks{to{transform:scale(1.18) translateY(8%)}}
 @keyframes m-yaklas{from{transform:scale(1.18)}to{transform:scale(1)}}
 @keyframes m-kay{from{opacity:.15;transform:translateX(-4%)}to{opacity:1;transform:none}}
-/* Alt bilgi: dev marka yazısı */
-[data-stil=modern] .alt{position:relative;overflow:hidden;background:none;border:0;padding-bottom:calc(120px + 15vw)}
-[data-stil=modern] .alt:after{content:"EGE TEMA";position:absolute;left:50%;bottom:70px;transform:translateX(-50%);font-size:19vw;font-weight:800;letter-spacing:-.06em;line-height:.8;white-space:nowrap;color:rgb(var(--on)/.07);pointer-events:none}
-@media (max-width:640px){[data-stil=modern] .alt:after{bottom:96px}}
+/* Alt bilgi: dev marka yazısı denendi, kullanıcı istemedi (2026-12-17) */
+[data-stil=modern] .alt{background:none;border-top:1px solid var(--cizgi)}
 @media (max-width:640px){
  [data-stil=modern] .kol-ok{display:none}
  [data-stil=modern] .kahraman:after{background:linear-gradient(180deg,rgb(10 10 11/.45) 0%,rgb(10 10 11/.5) 40%,rgb(10 10 11/.85) 75%,rgb(10 10 11/.95) 100%)}
