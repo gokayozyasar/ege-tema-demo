@@ -108,6 +108,7 @@
     { id: 'desen', ad: 'C · Desen evi', not: 'Petrol yeşili, krem, pirinç', renk: 'linear-gradient(135deg,#13262b 50%,#d7bd8c 50%)' },
     { id: 'modern', ad: 'D · Modern', not: 'Aynı renkler, yeni düzen', renk: 'conic-gradient(#17171a 0 25%,#f5f3ef 0 50%,#c9a46a 0 75%,#ece8e1 0)' }
   ];
+  var kGorsel = document.querySelector('.kahraman-gorsel img'), kIlk = kGorsel && [kGorsel.getAttribute('src'), kGorsel.width, kGorsel.height, kGorsel.alt];
   var sim = document.getElementById('simulator'), simYer = sim && document.createComment('simulator');
   if (sim) sim.parentNode.insertBefore(simYer, sim);
   function stilUygula(s) {
@@ -121,6 +122,13 @@
     liste && liste.querySelectorAll('button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-s') === (s || '')));
     });
+    // D · Modern: kahramanda ışıklı Selçuklu Rumi tavan
+    if (kGorsel) {
+      var m = s === 'modern';
+      kGorsel.src = m ? 'img/foto/kahraman-rumi.webp' : kIlk[0];
+      kGorsel.width = m ? 1120 : kIlk[1]; kGorsel.height = m ? 1376 : kIlk[2];
+      kGorsel.alt = m ? 'Arkadan aydınlatılmış Selçuklu Rumi desenli THEMA asma tavan' : kIlk[3];
+    }
     if (etiket) etiket.textContent = (STILLER.filter(function (x) { return x.id === (s || ''); })[0] || STILLER[0]).ad;
   }
   var kap = document.createElement('div'), etiket, liste;

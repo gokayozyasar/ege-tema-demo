@@ -221,6 +221,27 @@
 [data-stil=modern] .alt{background:none;border-top:1px solid var(--cizgi)}
 @media (max-width:640px){
  [data-stil=modern] .kol-ok{display:none}
- [data-stil=modern] .kahraman:after{background:linear-gradient(180deg,rgb(10 10 11/.45) 0%,rgb(10 10 11/.5) 40%,rgb(10 10 11/.85) 75%,rgb(10 10 11/.95) 100%)}
  [data-stil=modern] .koleksiyon>.model{width:72vw}
+}
+/* Kahraman (D): yazı düz koyu zeminde (okunurluk), fotoğraf ayrı çerçevede; görsel js/site.js'te Rumi tavana çevrilir */
+[data-stil=modern] .kahraman{display:flex;flex-direction:column;align-items:stretch;min-height:0;background:#111112}
+[data-stil=modern] .kahraman:after{display:none}
+[data-stil=modern] .kahraman-gorsel{position:relative;inset:auto;height:calc(44svh / var(--z,1));margin:8px 8px 0;border-radius:20px;overflow:hidden}
+[data-stil=modern] .kahraman-gorsel img{object-position:50% 40%}
+[data-stil=modern] .kahraman-ic{padding:30px 0 30px;width:calc(100% - 40px)}
+[data-stil=modern] .kahraman p.giris{color:#d9d4cb}
+@media (min-width:1080px){
+ [data-stil=modern] .kahraman{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);min-height:calc((100svh - 100px) / var(--z,1))}
+ [data-stil=modern] .kahraman-gorsel{grid-column:2;grid-row:1;height:auto;margin:14px;border-radius:22px}
+ [data-stil=modern] .kahraman-ic{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:flex-end;width:auto;margin:0;padding:96px 24px 44px 56px}
+ [data-stil=modern] .kahraman h1{font-size:clamp(48px,5.6vw,108px)}
+ [data-stil=modern] .kahraman-alt{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px;align-self:stretch}
+}
+@media (min-width:1080px){
+ [data-stil=modern] .kahraman-ic{align-items:flex-start}[data-stil=modern] .kahraman-ic>.kahraman-alt{align-self:stretch}
+ [data-stil=modern] .kahraman-alt{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:36px}
+ [data-stil=modern] .kahraman-alt div{padding:14px 14px}
+ [data-stil=modern] .kahraman-alt b{font-size:clamp(17px,1.5vw,24px)}
+ [data-stil=modern] .kahraman-alt span{font-size:12.5px;line-height:1.35;display:block;margin-top:2px}
+ [data-stil=modern] .kahraman h1{font-size:clamp(46px,5.2vw,100px)}
 }
