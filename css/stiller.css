@@ -61,29 +61,31 @@
 [data-stil=galeri] .alt-cubuk a{border-radius:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 
 /* =====================================================================
-   B · IŞIK — koyu sahne, ışıkla parlayan desenler, simülatör en üstte (otel lobisi / lüks aydınlatma)
-   Gündüz düğmesi burada sahneyi biraz açar; zemin koyu kalır.
+   B · IŞIK — sıcak, aydınlık zemin; desenler arkadan ışık alıyormuş gibi parlar; simülatör kahramanın altında
+   koyu bir "sahne" bandı. Gece: simsiyah değil, sıcak kahve-kömür. (İlk hâli "çok karanlık" bulundu, 2026-12-17.)
    ===================================================================== */
-[data-stil=isik]{--zemin:#09090a;--zemin-rgb:9 9 10;--zemin2:#0f0f10;--kart:#141414;--metin:#f3eee5;--soluk:#b1aa9e;--soluk2:#7d776d;--on:255 255 255;
- --altin-yazi:#e2c189;--mavi-yazi:#e2c189;--ana-bg:#e2c189;--ana-yazi:#16110a;--kart-golge:0 30px 60px -34px rgb(0 0 0/.9);
- --harita-filtre:invert(.9) hue-rotate(180deg) saturate(.8) contrast(.9);--logo-mavi:#3a97cf;--logo-gri:#b4b8bd;color-scheme:dark}
-[data-stil=isik][data-tema=gunduz]{--zemin:#1a1917;--zemin-rgb:26 25 23;--zemin2:#211f1c;--kart:#262421}
+[data-stil=isik]{--altin:#d2a35a;--altin2:#ecca8c}
+[data-stil=isik][data-tema=gunduz]{--zemin:#f7f2e9;--zemin-rgb:247 242 233;--zemin2:#efe6d6;--kart:#fffdf8;--metin:#1d1813;--soluk:#5f574b;--soluk2:#91887a;--on:29 24 19;
+ --altin-yazi:#8c6422;--mavi-yazi:#8c6422;--ana-bg:#1d1813;--ana-yazi:#f7f2e9;--kart-golge:0 1px 2px rgb(60 40 10/.05),0 22px 44px -28px rgb(110 70 20/.35);--cizgi:rgb(60 40 10/.1)}
+[data-stil=isik][data-tema=gece]{--zemin:#17130f;--zemin-rgb:23 19 15;--zemin2:#1d1813;--kart:#241e18;--metin:#f6efe3;--soluk:#c4baa9;--soluk2:#8c8273;--on:246 239 227;
+ --altin-yazi:#e8c58a;--mavi-yazi:#e8c58a;--ana-bg:#e8c58a;--ana-yazi:#1d1408;--kart-golge:0 26px 50px -30px rgb(0 0 0/.8);--cizgi:rgb(246 239 227/.09)}
+/* Kahraman: fotoğraf daha görünür, sıcak ışık */
+[data-stil=isik] .kahraman:after{background:linear-gradient(180deg,rgb(20 14 8/.45) 0%,rgb(20 14 8/.12) 30%,rgb(20 14 8/.62) 70%,rgb(20 14 8/.88) 100%),linear-gradient(90deg,rgb(20 14 8/.62) 0%,rgb(20 14 8/.2) 55%,transparent 80%)}
 [data-stil=isik] .kahraman h1{font-weight:800}
-[data-stil=isik] .kahraman h1 em{text-shadow:none;filter:drop-shadow(0 0 28px rgb(233 189 108/.45))}
-[data-stil=isik] .dugme-altin,[data-stil=isik] .dugme-ana{box-shadow:0 0 0 1px rgb(255 230 180/.35),0 10px 40px -8px rgb(226 193 137/.65)}
-[data-stil=isik] .ust-yazi{color:#e2c189}
+[data-stil=isik] .kahraman h1 em{filter:drop-shadow(0 0 26px rgb(240 190 110/.5))}
+[data-stil=isik] .kahraman .dugme-altin,[data-stil=isik] .dugme-ana{box-shadow:0 12px 34px -10px rgb(210 150 70/.6)}
 [data-stil=isik] .bolum-baslik h2{font-weight:750}
-[data-stil=isik] #simulator{background:radial-gradient(70% 60% at 50% 0%,rgb(226 160 80/.14),transparent 70%),var(--zemin)!important}
-[data-stil=isik] .sim-sahne{box-shadow:0 40px 120px -40px rgb(233 170 90/.45),0 0 0 1px rgb(255 220 160/.12)}
-[data-stil=isik] .model{background:#121212;box-shadow:inset 0 0 0 1px rgb(255 255 255/.06)}
-[data-stil=isik] .model-desen{background:radial-gradient(58% 58% at 50% 50%,#ffe2ad 0%,#f0b866 38%,#8a5420 72%,#1c1208 100%)}
-[data-stil=isik] .model-desen i{background:#0c0c0c;filter:drop-shadow(0 0 18px rgb(255 200 120/.35))}
-[data-stil=isik] .model:hover .model-desen{background:radial-gradient(66% 66% at 50% 50%,#fff0cf 0%,#f6c477 42%,#9a5f24 74%,#1c1208 100%)}
-[data-stil=isik] .model-dene{color:#e2c189}
-[data-stil=isik] .grup:hover{box-shadow:0 30px 80px -30px rgb(233 170 90/.4)}
-[data-stil=isik] .markalar{background:#0d0d0e}
-[data-stil=isik] .ozellik svg,[data-stil=isik] .bilgi-satir svg{color:#e2c189}
-[data-stil=isik] .alt-cubuk{background:rgb(9 9 10/.85)}
+/* Simülatör: tek koyu bant, sıcak ışık hâlesiyle */
+[data-stil=isik] #simulator{--on:255 255 255;--metin:#f6efe3;--soluk:#c4baa9;--soluk2:#8c8273;--kart:#211b15;--cizgi:rgb(246 239 227/.1);--altin-yazi:#e8c58a;--mavi-yazi:#e8c58a;--ana-bg:#e8c58a;--ana-yazi:#1d1408;
+ color:var(--metin);background:radial-gradient(70% 70% at 50% 0%,rgb(230 160 70/.2),transparent 70%),#15110d!important}
+[data-stil=isik] .sim-sahne{box-shadow:0 40px 110px -40px rgb(240 170 80/.55),0 0 0 1px rgb(255 220 160/.14)}
+/* Koleksiyon: kart açık, desen arkadan aydınlatılmış */
+[data-stil=isik] .model-desen{background:radial-gradient(60% 60% at 50% 50%,#fff1d2 0%,#f5c57a 40%,#c47f33 75%,#5a3612 100%)}
+[data-stil=isik] .model-desen i{background:#17120d;filter:drop-shadow(0 0 14px rgb(255 205 130/.35))}
+[data-stil=isik] .model:hover .model-desen{background:radial-gradient(70% 70% at 50% 50%,#fff7e6 0%,#f8cf8c 44%,#cf8a3c 76%,#5a3612 100%)}
+[data-stil=isik] .model:hover{box-shadow:0 30px 60px -30px rgb(210 140 50/.55)}
+[data-stil=isik] .grup:hover{box-shadow:0 30px 70px -30px rgb(210 140 50/.5)}
+[data-stil=isik] .ust-yazi:before{background:linear-gradient(90deg,transparent,currentColor)}
 
 /* =====================================================================
    C · DESEN EVİ — petrol yeşili ve krem, pirinç vurgu, desen süslemeleri (butik tasarım markası)

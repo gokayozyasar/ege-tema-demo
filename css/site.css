@@ -258,6 +258,7 @@ select.girdi option{color:#0e1726;background:#fff}
 .mozaik figcaption{position:absolute;left:12px;bottom:12px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:550;color:#fff;background:rgb(0 0 0/.55);backdrop-filter:blur(8px)}
 .m-buyuk{grid-column:span 2;grid-row:span 2}
 .m-uzun{grid-row:span 2}
+.m-genis{grid-column:span 2}
 .artilar{display:grid;gap:14px;margin-top:20px}
 @media (min-width:640px){.artilar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .arti{padding:22px;border-radius:var(--r);background:var(--kart);box-shadow:inset 0 0 0 1px var(--cizgi),var(--kart-golge)}
