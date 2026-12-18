@@ -67,6 +67,21 @@
     });
   }
 
+  /* ---- Ürün açılır menüleri (masaüstü): tıklayınca aç/kapa, dışarı tıklayınca ve Esc ile kapan ---- */
+  var acilirlar = document.querySelectorAll('.acilir>button');
+  function acilirKapat(haric) {
+    acilirlar.forEach(function (b) { if (b !== haric) b.setAttribute('aria-expanded', 'false'); });
+  }
+  acilirlar.forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      acilirKapat(b);
+      b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.acilir')) acilirKapat(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') acilirKapat(); });
+
   /* ---- Belirme animasyonu ---- */
   var belirler = document.querySelectorAll('.belir');
   if ('IntersectionObserver' in window) {

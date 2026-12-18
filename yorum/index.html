@@ -17,7 +17,7 @@
 <link rel="icon" href="../img/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script id="tema-betik">(function(){var d=document.documentElement,q=new URLSearchParams(location.search),t=q.get("tema"),k=null,n=Date.now();window.egeGunes=function(t){var r=Math.PI/180,f=38.43*r,L=27.17,J=function(n){var s=n-L/360,M=(357.5291+.98560028*s)%360,C=1.9148*Math.sin(M*r)+.02*Math.sin(2*M*r)+.0003*Math.sin(3*M*r),l=(M+C+282.9372)%360,T=2451545+s+.0053*Math.sin(M*r)-.0069*Math.sin(2*l*r),e=Math.asin(Math.sin(l*r)*Math.sin(23.4397*r)),w=Math.acos((Math.sin(-.833*r)-Math.sin(f)*Math.sin(e))/(Math.cos(f)*Math.cos(e)))/r/360;return[(T-w-2440587.5)*864e5,(T+w-2440587.5)*864e5]},m=Math.round(t/864e5+2440587.5-2451545+L/360),a=J(m);return t<a[0]?{gece:!0,sonraki:a[0]}:t<a[1]?{gece:!1,sonraki:a[1]}:{gece:!0,sonraki:J(m+1)[0]}};if(t!=="gunduz"&&t!=="gece"){t=null;try{k=JSON.parse(localStorage.getItem("tema")||"null")}catch(e){}if(k&&(k.t==="gunduz"||k.t==="gece")&&n<k.bitis)t=k.t;if(!t)t=window.egeGunes(n).gece?"gece":"gunduz"}d.setAttribute("data-tema",t);d.style.colorScheme=t==="gunduz"?"light":"dark"})();</script>
-<link rel="stylesheet" href="../css/site.css?v=48">
+<link rel="stylesheet" href="../css/site.css?v=59">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -52,12 +52,15 @@
  <div class="sar ust-ic">
   <a class="logo" href="../" aria-label="Ege Tema Yapı Malzemeleri, ana sayfa"><svg class="logo-svg" viewBox="0 0 1728 392" aria-hidden="true"><use href="#i-logo"/></svg></a>
   <nav class="menu" aria-label="Ana menü">
-   <a href="../#urunler">Ürünler</a>
+   <!-- urun-menu: araclar/alt_sayfa_uret.py urun_verisi.py'den üretir, elle düzenlemeyin -->
+   <div class="acilir"><button type="button" aria-expanded="false" aria-haspopup="true">Tavan</button><div class="acilir-liste"><a href="../karopan-alci-paneller/">Karopan Alçı Paneller</a><a href="../fvp-clip-in-gizli-tasiyicili-metal-asma-tavan-paneli/">FVP Clip-In Metal Panel</a><a href="../tasiyici-tavan-sistemleri/">Taşıyıcı Tavan Sistemleri</a><a href="../renkli-alci-paneller/">Renkli Alçı Paneller</a><a href="../teknik-mudahale-kapaklari/">Teknik Müdahale Kapakları</a></div></div>
+   <div class="acilir"><button type="button" aria-expanded="false" aria-haspopup="true">Metal Asma Tavan</button><div class="acilir-liste"><a href="../lay-in-tavanlar-sarkmali-sistem/">Lay In (Sarkmalı Sistem)</a><a href="../lay-on-tavanlar-oturmali-sistem/">Lay On (Oturmalı Sistem)</a><a href="../clip-in-tavanlar-gizli-sistem/">Clip In (Gizli Sistem)</a><a href="../dogrusal-tavanlar/">Doğrusal Tavanlar</a><a href="../petek-tavanlar/">Petek Tavanlar</a><a href="../panel-85/">Panel 85</a><a href="../usg-ultra-yuksek-performansli-tavan-panelleri/">USG Tavan Panelleri</a><a href="../alci-paneller/">Alçı Paneller</a><a href="../omega-tasiyici-sistemler/">Omega Taşıyıcı Sistemler</a></div></div>
+   <div class="acilir"><button type="button" aria-expanded="false" aria-haspopup="true">LED Armatürler</button><div class="acilir-liste"><a href="../60-x-60-cm-led-armatur/">60 × 60 cm LED Armatür</a><a href="../30-x-30-cm-led-armatur/">30 × 30 cm LED Armatür</a></div></div>
+   <div class="acilir"><button type="button" aria-expanded="false" aria-haspopup="true">Boyalar</button><div class="acilir-liste"><a href="../bi-boya-urunleri/">Bi’Boya Ürünleri</a></div></div>
+   <!-- /urun-menu -->
    <a href="../#koleksiyon">Paneller</a>
    <a href="../#simulator">Simülatör</a>
    <a href="../#hesapla">Metraj</a>
-   <a href="../#showroom">Showroom</a>
-   <a href="../#yorumlar">Yorumlar</a>
    <a href="../#iletisim">Bize Ulaşın</a>
   </nav>
   <div class="ust-eylem">
@@ -69,7 +72,8 @@
  </div>
 </header>
 <nav class="mobil-menu" id="mobil-menu" hidden aria-label="Mobil menü">
- <a href="../#urunler">Ürünler</a><a href="../#koleksiyon">Dekoratif Paneller</a><a href="../#simulator">Tavan Simülatörü</a><a href="../#hesapla">Metraj Hesapla</a><a href="../#showroom">Showroom</a><a href="../#yorumlar">Yorumlar</a><a href="../#iletisim">Bize Ulaşın</a><a href="../konum/">Konum ve yol tarifi</a>
+ <!-- urun-mobil: araclar/alt_sayfa_uret.py üretir --><details class="mm-grup"><summary>Tavan</summary><div><a href="../karopan-alci-paneller/">Karopan Alçı Paneller</a><a href="../fvp-clip-in-gizli-tasiyicili-metal-asma-tavan-paneli/">FVP Clip-In Metal Panel</a><a href="../tasiyici-tavan-sistemleri/">Taşıyıcı Tavan Sistemleri</a><a href="../renkli-alci-paneller/">Renkli Alçı Paneller</a><a href="../teknik-mudahale-kapaklari/">Teknik Müdahale Kapakları</a></div></details><details class="mm-grup"><summary>Metal Asma Tavan</summary><div><a href="../lay-in-tavanlar-sarkmali-sistem/">Lay In (Sarkmalı Sistem)</a><a href="../lay-on-tavanlar-oturmali-sistem/">Lay On (Oturmalı Sistem)</a><a href="../clip-in-tavanlar-gizli-sistem/">Clip In (Gizli Sistem)</a><a href="../dogrusal-tavanlar/">Doğrusal Tavanlar</a><a href="../petek-tavanlar/">Petek Tavanlar</a><a href="../panel-85/">Panel 85</a><a href="../usg-ultra-yuksek-performansli-tavan-panelleri/">USG Tavan Panelleri</a><a href="../alci-paneller/">Alçı Paneller</a><a href="../omega-tasiyici-sistemler/">Omega Taşıyıcı Sistemler</a></div></details><details class="mm-grup"><summary>LED Armatürler</summary><div><a href="../60-x-60-cm-led-armatur/">60 × 60 cm LED Armatür</a><a href="../30-x-30-cm-led-armatur/">30 × 30 cm LED Armatür</a></div></details><details class="mm-grup"><summary>Boyalar</summary><div><a href="../bi-boya-urunleri/">Bi’Boya Ürünleri</a></div></details><!-- /urun-mobil -->
+ <a href="../#urunler">Ürünler</a><a href="../#koleksiyon">Dekoratif Paneller</a><a href="../#simulator">Tavan Simülatörü</a><a href="../#hesapla">Metraj Hesapla</a><a href="../#showroom">Showroom</a><a href="../#yorumlar">Yorumlar</a><a href="../#iletisim">Bize Ulaşın</a><a href="../konum/">Konum ve yol tarifi</a><a href="../belgelerimiz/">Belgelerimiz</a>
 </nav>
 
 <main id="ana"><div class="sar"><section class="kn-ust"><div><span class="ust-yazi">Değerlendirme</span><h1>Bizi tercih ettiğiniz için teşekkürler</h1><p>Deneyiminizi Google’da birkaç cümleyle paylaşırsanız, İzmir’de asma tavan arayan ustaların, mimarların ve ev sahiplerinin bize ulaşmasına çok yardımcı olursunuz.</p></div></section><div class="kn-izgara"><div class="kn-kart"><img class="kn-foto tam" src="../img/foto/magaza-tabela.webp" alt="Ege Tema Yapı mağazasının tabelası ve girişi" width="1170" height="1191"><div class="kn-bilgi"><div class="yr-puan"><b>5,0</b><div><div class="yildizlar" aria-hidden="true"><svg width="22" height="22" aria-hidden="true"><use href="#i-yildiz"/></svg><svg width="22" height="22" aria-hidden="true"><use href="#i-yildiz"/></svg><svg width="22" height="22" aria-hidden="true"><use href="#i-yildiz"/></svg><svg width="22" height="22" aria-hidden="true"><use href="#i-yildiz"/></svg><svg width="22" height="22" aria-hidden="true"><use href="#i-yildiz"/></svg></div><small>Google’da 31 yorum</small></div></div><a class="yr-dugme" href="https://g.page/r/CTXwQxgG_3xoEBM/review" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#i-yildiz"/></svg> Google’da yorum yazın</a><div class="yr-not">Bir dakikanızı alır · Google hesabınızla açılır</div></div></div><div class="kn-kart yr-sag"><div><h2>Yorumunuzda şunlardan bahsedebilirsiniz</h2><ol class="yr-adimlar"><li>Hangi ürünü aldığınız (dekoratif panel, metal tavan, karopan, profil…)</li><li>Ürün ve desen seçerken size nasıl yardımcı olduğumuz</li><li>Stok, teslim ve sevkiyatın ne kadar hızlı olduğu</li><li>Uygulamadan sonra tavanınızın nasıl göründüğü</li></ol></div><div class="yr-qr"><img src="../img/yorum-qr.svg" alt="Google yorum bağlantısının QR kodu" width="160" height="160"><div><b><svg width="18" height="18" aria-hidden="true"><use href="#i-tel"/></svg>Telefonunuzdan yazmak daha kolay</b><span>QR kodu telefonunuzun kamerasıyla okutun, yorum ekranı telefonunuzda açılsın.</span></div></div><p class="yr-tesekkur">Her yorumu okuyor ve yanıtlıyoruz. Teşekkür ederiz!</p></div></div><p class="kn-alt"></p></div></main>
@@ -80,14 +84,14 @@
     <a class="logo" href="../" aria-label="Ege Tema Yapı Malzemeleri San. Tic. Ltd. Şti., ana sayfa"><svg class="logo-svg" viewBox="0 0 1728 392" aria-hidden="true"><use href="#i-logo"/></svg></a>
     <p style="margin:16px 0 0;max-width:30em">Asma tavan, dekoratif tavan paneli ve yapı malzemeleri. THEMA dekoratif koleksiyon ve THEMA karopan markalarının sahibi.</p>
    </div>
-   <div><h4>Ürünler</h4><ul><li><a href="../#koleksiyon">Dekoratif paneller</a></li><li><a href="../#urunler">Akustik Karolam</a></li><li><a href="../#urunler">Dekoratif Akustik Metal</a></li><li><a href="../#urunler">T24 ve karopan</a></li></ul></div>
+   <div><h4>Ürünler</h4><ul><li><a href="../#koleksiyon">Dekoratif paneller</a></li><li><a href="../#urunler">Akustik Karolem</a></li><li><a href="../#urunler">Dekoratif Akustik Paneller</a></li><li><a href="../#urunler">T24 ve Karolem</a></li></ul></div>
    <div><h4>Araçlar</h4><ul><li><a href="../#simulator">Tavan simülatörü</a></li><li><a href="../#hesapla">Metraj hesaplayıcı</a></li><li><a href="../#teklif">Teklif formu</a></li></ul></div>
-   <div><h4>Bize ulaşın</h4><ul><li><a href="tel:+905320550353">0 532 055 03 53</a></li><li><a href="../konum/">Konum ve yol tarifi</a></li><li><a href="../yorum/">Bizi değerlendirin</a></li><li><a href="https://www.asmatavanci.com.tr/">asmatavanci.com.tr</a></li></ul></div>
+   <div><h4>Bize ulaşın</h4><ul><li><a href="tel:+905320550353">0 532 055 03 53</a></li><li><a href="../konum/">Konum ve yol tarifi</a></li><li><a href="../yorum/">Bizi değerlendirin</a></li><li><a href="../belgelerimiz/">Belgelerimiz</a></li><li><a href="https://www.asmatavanci.com.tr/">asmatavanci.com.tr</a></li></ul></div>
   </div>
   <div class="alt-son"><span>© <span data-yil>2026</span> Ege Tema Yapı Malzemeleri San. Tic. Ltd. Şti.</span><span><a href="../kvkk/">KVKK</a> · Çerez kullanılmaz</span></div>
  </div>
 </footer>
 
-<script src="../js/site.js?v=8"></script>
+<script src="../js/site.js?v=9"></script>
 </body>
 </html>
