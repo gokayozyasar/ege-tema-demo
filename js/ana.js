@@ -104,7 +104,7 @@
     var RENK = ['#3b8beb', '#e2463a', '#22a55b', '#a855f7', '#e9a23b', '#0ea5a4', '#db2777', '#64748b'];
     var kacis = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var kart = function (y, i) {
-      return '<article class="yorum-kart"><div class="ust-satir"><span class="yildizlar" aria-label="5 yıldız">' +
+      return '<article class="yorum-kart"><div class="ust-satir"><span class="yildizlar" role="img" aria-label="5 yıldız">' +
         new Array(6).join('<svg width="16" height="16" aria-hidden="true"><use href="#i-yildiz"/></svg>') +
         '</span><svg class="g" width="16" height="16" aria-hidden="true"><use href="#i-g"/></svg></div>' +
         '<p>“' + kacis(y.metin) + '”</p><div class="kisi"><span class="avatar" style="--a:' + RENK[i % RENK.length] + '">' +

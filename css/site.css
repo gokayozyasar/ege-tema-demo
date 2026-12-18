@@ -5,7 +5,7 @@
 /* ---------- Renkler ---------- */
 :root,[data-tema=gece]{
   --zemin:#0c0c0d;--zemin-rgb:12 12 13;--zemin2:#121213;--kart:#18181a;
-  --metin:#f2efe9;--soluk:#aeaaa3;--soluk2:#7a7772;
+  --metin:#f2efe9;--soluk:#aeaaa3;--soluk2:#8a8680;
   --ana-bg:#f2efe9;--ana-yazi:#141414;
   --on:255 255 255; /* saydam yüzey ve çizgi tonu */
   --mavi-yazi:#d9bb86;--altin-yazi:#d9bb86;
@@ -14,7 +14,7 @@
 }
 [data-tema=gunduz]{
   --zemin:#f5f3ef;--zemin-rgb:245 243 239;--zemin2:#ece8e1;--kart:#ffffff;
-  --metin:#17171a;--soluk:#57575c;--soluk2:#8a8883;
+  --metin:#17171a;--soluk:#57575c;--soluk2:#6e6c68;
   --on:23 23 26;
   --ana-bg:#17171a;--ana-yazi:#ffffff;
   --mavi-yazi:#8a6a35;--altin-yazi:#8a6a35;
