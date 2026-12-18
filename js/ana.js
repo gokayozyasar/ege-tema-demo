@@ -8,6 +8,9 @@
   var desenUrl = function (d) { return 'url("' + new URL('img/desen/' + d + '.png', document.baseURI).href + '")'; };
 
   /* ---------------- Kahraman: en çok satanlar tam ekran slayt + dolma çubuğu ---------------- */
+  // İlk slayt dışındakiler data-src ile gelir; sayfa yüklendikten sonra indirilir (ilk açılışta 1,3 MB daha az)
+  var kYukle = function () { $$('#kahraman-gorsel img[data-src]').forEach(function (i) { i.src = i.getAttribute('data-src'); i.removeAttribute('data-src'); }); };
+  if (document.readyState === 'complete') setTimeout(kYukle, 300); else window.addEventListener('load', function () { setTimeout(kYukle, 300); });
   var kSlaytlar = $$('#kahraman-gorsel img'), kEtiket = $('#kahraman-etiket'), kSayac = $('#kahraman-sayac');
   // Çubuklar görsellerden üretilir; tek görsel varsa sayaç gizli kalır
   var kCubukKutu = $('#kahraman-sayac .ks-cubuklar');
@@ -208,8 +211,13 @@
     k.style.setProperty('--m-isik', 'url("' + simUrl(d + '-isik.png') + '")');
     k.querySelector('.sim-hazir').src = simUrl(d + '-beyaz.webp');
   }
+  // Fotoğraf ve maskeler (~800 KB) simülatöre yaklaşınca indirilir; ilk açılışı yavaşlatmasın
+  var simGorundu = !('IntersectionObserver' in window);
+  if (!simGorundu && sahne) new IntersectionObserver(function (g, o) {
+    if (g.some(function (x) { return x.isIntersecting; })) { o.disconnect(); simGorundu = true; simFoto(); }
+  }, { rootMargin: '900px 0px' }).observe(sahne);
   function simFoto() {
-    if (!simKatman || !sahne) return;
+    if (!simKatman || !sahne || !simGorundu) return;
     sahne.setAttribute('data-foto-renk', secim.renkKod);
     sahne.setAttribute('data-foto-isik', secim.isikKod);
     var d = secim.desen.id, fotolu = sahne.classList.contains('fotolu');
