@@ -301,7 +301,7 @@
   /* ---------------- Metraj hesaplayıcı ----------------
      Katsayılar firmanın "EGE TEMA YAPI HESAPLAMA SİSTEMİ.xlsx" dosyasından (TAŞIYICI SİSTEM ANALİZLİ HESAP sayfası, 2026-12-18):
      profil için m² başına metre (adet = m² × katsayı / boy), aksesuar için m² başına adet. Paket içi adetler HESAPLAMA sayfasından.
-     Fire yalnız panele eklenir; profil ve aksesuar Excel'deki gibi m² üzerinden. */
+     Fire sabit %3 (Burak Bey, 2026-12-18), yalnız panele eklenir; profil ve aksesuar Excel'deki gibi m² üzerinden. */
   var PANEL = {
     t24: DESENLER.filter(function (d) { return d.olcu === '60'; }).map(function (d) { return { ad: 'THEMA ' + d.ad + ' 60×60', paket: 18 }; })
       .concat([{ ad: 'Karopan 60×60', paket: 10 }, { ad: 'PVC 60×60', paket: 20 }, { ad: 'Metal lay-in 60×60' }]),
@@ -341,7 +341,7 @@
     var f = 1 + parseFloat(hFire.value), sis = SISTEM[hSis.value];
     var p = PANEL[hSis.value][hDes.selectedIndex] || {};
     var panel = Math.ceil(alan * f / sis.panelM2);
-    sonList = [[hDes.value, panel, kutuYazi(panel, p.paket, 'paket') || sis.ad + (f > 1 ? ' · fire dahil' : '')]];
+    sonList = [[hDes.value, panel, kutuYazi(panel, p.paket, 'paket') || sis.ad + ' · %3 fire dahil']];
     sis.kalem.forEach(function (k) {
       var adet = Math.ceil(alan * k[1] / (k[2] || 1) - 1e-9);
       sonList.push([k[0], adet, k[2] ? kutuYazi(adet, k[3], 'kutu') || 'm² başına ' + sayi(k[1], 2) + ' m' : 'm² başına ' + sayi(k[1], 2) + ' adet']);

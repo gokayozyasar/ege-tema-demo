@@ -269,9 +269,8 @@
      </select></div>
     <div class="alan"><label for="h-desen">Panel</label>
      <select class="girdi" id="h-desen"></select></div>
-    <div class="alan"><label for="h-fire">Fire payı</label>
-     <select class="girdi" id="h-fire"><option value="0">Yok (net alan)</option><option value="0.05">%5 (düz, köşesiz oda)</option><option value="0.08" selected>%8 (önerilen)</option><option value="0.12">%12 (girintili, kolonlu)</option></select></div>
-    <p class="not" style="margin-top:0">Fire payı yalnız panele eklenir. L ya da girintili mekânlarda toplam metrekareyi yazmanız yeterli.</p>
+    <input type="hidden" id="h-fire" value="0.03">
+    <p class="not" style="margin-top:0">Panel adedine %3 fire payı eklenir. L ya da girintili mekânlarda toplam metrekareyi yazmanız yeterli.</p>
    </form>
    <div class="kutu" aria-live="polite">
     <div class="sonuc-ust">
@@ -391,6 +390,6 @@
 
 <script src="js/site.js?v=10"></script>
 <script src="js/yorumlar.js?v=3"></script>
-<script src="js/ana.js?v=25"></script>
+<script src="js/ana.js?v=26"></script>
 </body>
 </html>
