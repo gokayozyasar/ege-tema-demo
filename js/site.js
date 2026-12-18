@@ -67,6 +67,24 @@
     });
   }
 
+  /* ---- Üst menü sığdırma: sığmayan başlıklar sondan gizlenir, o zaman hamburger görünür (içinde hepsi var) ---- */
+  var menu = document.querySelector('.menu'), ustIc = document.querySelector('.ust-ic');
+  function menuSigdir() {
+    if (!menu || !ustIc || !ust) return;
+    var ogeler = [].slice.call(menu.children);
+    ogeler.forEach(function (e) { e.classList.remove('sigmaz'); });
+    ust.classList.remove('menu-eksik');
+    if (getComputedStyle(menu).display === 'none') return;
+    function tasiyor() { return ustIc.scrollWidth > ustIc.clientWidth + 1; }
+    if (!tasiyor()) return;
+    ust.classList.add('menu-eksik');
+    for (var i = ogeler.length - 1; i >= 0 && tasiyor(); i--) ogeler[i].classList.add('sigmaz');
+  }
+  var sigdirBekle;
+  window.addEventListener('resize', function () { cancelAnimationFrame(sigdirBekle); sigdirBekle = requestAnimationFrame(menuSigdir); });
+  menuSigdir();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(menuSigdir);
+
   /* ---- Ürün açılır menüleri (masaüstü): tıklayınca aç/kapa, dışarı tıklayınca ve Esc ile kapan ---- */
   var acilirlar = document.querySelectorAll('.acilir>button');
   function acilirKapat(haric) {

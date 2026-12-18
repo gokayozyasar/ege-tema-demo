@@ -65,7 +65,9 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.025em;margin:0;font-weight:700}
 .acik-rozet.acik{color:var(--yesil)}.acik-rozet.kapali-d{color:var(--kirmizi)}
 @media (min-width:640px){.acik-rozet:not([hidden]){display:inline-flex}}
 .menu-dugme{}
-@media (min-width:1280px){.menu{display:flex}.ust-eylem{margin-left:10px}.menu-dugme{display:none}}
+/* Üst menü 760 px'ten itibaren görünür; sığmayan başlıkları js/site.js (menuSigdir) sondan gizler (.sigmaz) ve hamburgeri açar (.menu-eksik) */
+@media (min-width:760px){.menu{display:flex}.ust-eylem{margin-left:10px}.ust:not(.menu-eksik) .menu-dugme{display:none}}
+.menu>.sigmaz{display:none}
 .mobil-menu{position:fixed;inset:72px 0 auto;z-index:49;padding:12px 20px 24px;background:rgb(var(--zemin-rgb)/.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--cizgi);display:grid;gap:4px}
 .mobil-menu[hidden]{display:none}
 .mobil-menu a{padding:14px 12px;border-radius:12px;text-decoration:none;font-size:18px;font-weight:600}
@@ -580,7 +582,7 @@ select.girdi option{color:#0e1726;background:#fff}
 /* ===== Üst menü: ürün açılır başlıkları (Tavan, Metal Asma Tavan, LED, Boyalar; alt_sayfa_uret.py üretir) ===== */
 .menu{align-items:center;flex-wrap:nowrap}
 .menu>a,.acilir>button{white-space:nowrap}
-@media (min-width:1280px) and (max-width:1599px){.menu>a{padding:7px 9px}.acilir>button{padding:7px 8px 7px 10px;gap:5px}:root .ust-ic{gap:12px}}
+@media (min-width:760px) and (max-width:1599px){.menu>a{padding:7px 9px}.acilir>button{padding:7px 8px 7px 10px;gap:5px}:root .ust-ic{gap:12px}}
 /* Geniş ekranda menü çubuğu içerik alanıyla (--sar) birlikte genişler; yoksa 1240 px'te kalıp sağdan taşıyordu */
 @media (min-width:1600px){:root .ust,:root .ust.dolu{width:var(--sar)}}
 .acilir{position:relative}
