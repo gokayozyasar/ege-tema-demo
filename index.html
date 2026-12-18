@@ -252,7 +252,7 @@
  <div class="sar">
   <div class="bolum-baslik belir">
    <div><span class="ust-yazi">Metraj hesaplayıcı</span><h2 id="hesap-baslik">Kaç panel, kaç profil? Hemen gör.</h2></div>
-   <p>Odanın ölçülerini girin; panel, taşıyıcı profil, duvar köşebendi ve askı adedini yaklaşık olarak hesaplayalım. Listeyi WhatsApp’tan gönderin, fiyatını aynı gün iletelim.</p>
+   <p>Ölçüyü ya da metrekareyi girin; panel, taşıyıcı, köşe profili ve aksesuar adetlerini mağazamızın kullandığı katsayılarla, paket ve kutu adediyle hesaplayalım. Listeyi WhatsApp’tan gönderin, fiyatını aynı gün iletelim.</p>
   </div>
   <div class="hesap belir">
    <form class="kutu" id="hesap-form" novalidate>
@@ -260,26 +260,27 @@
      <div class="alan"><label for="h-en">En</label><div class="birim"><input class="girdi" id="h-en" type="number" inputmode="decimal" min="0.5" max="200" step="0.01" value="5"><span>m</span></div></div>
      <div class="alan"><label for="h-boy">Boy</label><div class="birim"><input class="girdi" id="h-boy" type="number" inputmode="decimal" min="0.5" max="200" step="0.01" value="4"><span>m</span></div></div>
     </div>
+    <div class="alan"><label for="h-m2">ya da toplam alan</label><div class="birim"><input class="girdi" id="h-m2" type="number" inputmode="decimal" min="0" max="100000" step="0.1" placeholder="Metrekareyi biliyorsanız"><span>m²</span></div></div>
     <div class="alan"><label for="h-sistem">Sistem</label>
      <select class="girdi" id="h-sistem">
       <option value="t24">60×60 T24 (dekoratif panel, karopan, lay-in)</option>
-      <option value="clip">30×30 Clip-in (dekoratif panel)</option>
-      <option value="clip60">60×60 Metal clip-in</option>
+      <option value="clip">30×30 Clip-in (metal ve dekoratif panel)</option>
+      <option value="clip60">60×60 Clip-in</option>
      </select></div>
     <div class="alan"><label for="h-desen">Panel</label>
      <select class="girdi" id="h-desen"></select></div>
     <div class="alan"><label for="h-fire">Fire payı</label>
-     <select class="girdi" id="h-fire"><option value="0.05">%5 (düz, köşesiz oda)</option><option value="0.08" selected>%8 (önerilen)</option><option value="0.12">%12 (girintili, kolonlu)</option></select></div>
-    <p class="not" style="margin-top:0">Hesap dikdörtgen alan içindir. L ya da girintili mekânlarda alanı parçalara bölüp toplayabilirsiniz.</p>
+     <select class="girdi" id="h-fire"><option value="0">Yok (net alan)</option><option value="0.05">%5 (düz, köşesiz oda)</option><option value="0.08" selected>%8 (önerilen)</option><option value="0.12">%12 (girintili, kolonlu)</option></select></div>
+    <p class="not" style="margin-top:0">Fire payı yalnız panele eklenir. L ya da girintili mekânlarda toplam metrekareyi yazmanız yeterli.</p>
    </form>
    <div class="kutu" aria-live="polite">
     <div class="sonuc-ust">
      <div class="sonuc-kpi vurgu"><b id="s-alan">20,0</b><span>m² tavan alanı</span></div>
      <div class="sonuc-kpi"><b id="s-panel">60</b><span id="s-panel-ad">adet panel</span></div>
-     <div class="sonuc-kpi"><b id="s-cevre">18,0</b><span>m duvar çevresi</span></div>
+     <div class="sonuc-kpi"><b id="s-paket">4</b><span id="s-paket-ad">paket panel</span></div>
     </div>
     <table class="liste"><thead><tr><th>Malzeme</th><th>Adet</th></tr></thead><tbody id="s-liste"></tbody></table>
-    <p class="not">Hesap yaklaşık bir ön listedir; aydınlatma, menfez, kolon ve kesim durumuna göre değişebilir. Kesin liste ve fiyat için ölçünüzü gönderin ya da keşif isteyin.</p>
+    <p class="not">Profil ve aksesuar adetleri metrekare başına katsayıyla hesaplanır (Ege Tema uygulama standardı). Çok dar ya da çok girintili alanlarda köşe profili artabilir; aydınlatma ve menfez boşlukları düşülmemiştir. Kesin liste için ölçünüzü gönderin.</p>
     <div class="dugme-izgara">
      <a class="dugme dugme-wa" id="hesap-wa" href="https://wa.me/905320550353"><svg width="20" height="20"><use href="#i-wa"/></svg> Listeyi gönder, fiyat al</a>
      <a class="dugme dugme-cam" href="#simulator"><svg width="20" height="20"><use href="#i-parilti"/></svg> Deseni dene</a>
@@ -390,6 +391,6 @@
 
 <script src="js/site.js?v=10"></script>
 <script src="js/yorumlar.js?v=3"></script>
-<script src="js/ana.js?v=24"></script>
+<script src="js/ana.js?v=25"></script>
 </body>
 </html>

@@ -298,49 +298,67 @@
     });
   }
 
-  /* ---------------- Metraj hesaplayıcı ---------------- */
-  var SISTEM = {
-    t24: { panelM2: 0.36, ad: '60×60 panel', paneller: function () { return DESENLER.filter(function (d) { return d.olcu === '60'; }).map(function (d) { return 'THEMA ' + d.ad + ' 60×60'; }).concat(['Karopan / düz lay-in 60×60', 'Metal lay-in 60×60']); } },
-    clip: { panelM2: 0.09, ad: '30×30 panel', paneller: function () { return DESENLER.filter(function (d) { return d.olcu === '30'; }).map(function (d) { return 'THEMA ' + d.ad + ' 30×30'; }).concat(['THEMA Düz Petek 30×30']); } },
-    clip60: { panelM2: 0.36, ad: '60×60 panel', paneller: function () { return ['Metal clip-in 60×60 düz', 'Metal clip-in 60×60 delikli']; } }
+  /* ---------------- Metraj hesaplayıcı ----------------
+     Katsayılar firmanın "EGE TEMA YAPI HESAPLAMA SİSTEMİ.xlsx" dosyasından (TAŞIYICI SİSTEM ANALİZLİ HESAP sayfası, 2026-12-18):
+     profil için m² başına metre (adet = m² × katsayı / boy), aksesuar için m² başına adet. Paket içi adetler HESAPLAMA sayfasından.
+     Fire yalnız panele eklenir; profil ve aksesuar Excel'deki gibi m² üzerinden. */
+  var PANEL = {
+    t24: DESENLER.filter(function (d) { return d.olcu === '60'; }).map(function (d) { return { ad: 'THEMA ' + d.ad + ' 60×60', paket: 18 }; })
+      .concat([{ ad: 'Karopan 60×60', paket: 10 }, { ad: 'PVC 60×60', paket: 20 }, { ad: 'Metal lay-in 60×60' }]),
+    clip: DESENLER.filter(function (d) { return d.olcu === '30'; }).map(function (d) { return { ad: 'THEMA ' + d.ad + ' 30×30', paket: 54 }; })
+      .concat([{ ad: 'THEMA Düz Petek 30×30', paket: 54 }, { ad: 'Egemat 30×30 Clip-in', paket: 62 }, { ad: 'Favori 30×30 Clip-in', paket: 60 }]),
+    clip60: [{ ad: 'Favori 60×60 Clip-in', paket: 24 }, { ad: 'Metal Clip-in 60×60 (diğer)' }]
   };
-  var hEn = $('#h-en'), hBoy = $('#h-boy'), hSis = $('#h-sistem'), hDes = $('#h-desen'), hFire = $('#h-fire');
+  var SISTEM = {
+    t24: { panelM2: 0.36, ad: '60×60 panel', kalem: [
+      ['T24 ana taşıyıcı 3,60 m', 0.83, 3.6, 25], ['T24 tali taşıyıcı 1,20 m', 1.66, 1.2, 50], ['T24 tali taşıyıcı 0,60 m', 0.83, 0.6, 75],
+      ['L köşe profili 3 m', 0.5, 3, 50], ['Askı teli', 0.7], ['Çiftli yay', 0.7], ['Çelik dübel', 0.7]] },
+    clip: { panelM2: 0.09, ad: '30×30 panel', kalem: [
+      ['Clip-in taşıyıcı (omega) 3 m', 3.5, 3, 24], ['Clip-in C köşe profili 3 m', 0.5, 3, 24], ['Clip-in ekleme parçası', 0.3],
+      ['Clip-in askı maşası', 0.5], ['Clip-in birleştirme klipsi', 2], ['Clip-in kenar takozu', 1.5], ['Askı teli 50 cm', 0.5], ['Çelik dübel', 0.5]] },
+    clip60: { panelM2: 0.36, ad: '60×60 panel', kalem: [
+      ['Clip-in taşıyıcı (omega) 3 m', 2.5, 3, 24], ['Clip-in C köşe profili 3 m', 0.5, 3, 24], ['Clip-in ekleme parçası', 0.45],
+      ['Clip-in askı maşası', 0.7], ['Clip-in birleştirme klipsi', 1.39], ['Clip-in kenar takozu', 1.5], ['Askı teli 50 cm', 0.7], ['Çelik dübel', 0.7]] }
+  };
+  var hEn = $('#h-en'), hBoy = $('#h-boy'), hM2 = $('#h-m2'), hSis = $('#h-sistem'), hDes = $('#h-desen'), hFire = $('#h-fire');
   var sonList = [];
   function panelDoldur() {
     var once = hDes.value;
-    hDes.innerHTML = SISTEM[hSis.value].paneller().map(function (p) { return '<option>' + p + '</option>'; }).join('');
+    hDes.innerHTML = PANEL[hSis.value].map(function (p) { return '<option>' + p.ad + '</option>'; }).join('');
     if ([].some.call(hDes.options, function (o) { return o.value === once; })) hDes.value = once;
   }
+  var sayiOku = function (e) { return Math.max(0, parseFloat(String(e.value).replace(',', '.')) || 0); };
+  // "12 adet = 1 kutu + 0" gibi; Excel'deki kutu/adet ayrımı
+  function kutuYazi(adet, paket, birim) {
+    if (!paket || adet < paket) return '';
+    var k = Math.floor(adet / paket), r = adet - k * paket;
+    return k + ' ' + birim + (r ? ' + ' + r + ' adet' : '') + ' (' + birim + ' içi ' + paket + ')';
+  }
   function hesapla() {
-    var en = Math.max(0, parseFloat(String(hEn.value).replace(',', '.')) || 0);
-    var boy = Math.max(0, parseFloat(String(hBoy.value).replace(',', '.')) || 0);
+    var en = sayiOku(hEn), boy = sayiOku(hBoy), m2 = sayiOku(hM2);
+    var alan = m2 > 0 ? m2 : en * boy;
+    hEn.disabled = hBoy.disabled = m2 > 0;
     var f = 1 + parseFloat(hFire.value), sis = SISTEM[hSis.value];
-    var alan = en * boy, cevre = 2 * (en + boy);
+    var p = PANEL[hSis.value][hDes.selectedIndex] || {};
     var panel = Math.ceil(alan * f / sis.panelM2);
-    var askı = Math.ceil(alan / 1.44 * f);
-    sonList = [[hDes.value, panel, sis.ad]];
-    if (hSis.value === 't24') {
-      sonList.push(['T24 ana taşıyıcı', Math.ceil(alan / 1.2 / 3.6 * f), '3,60 m · 1,20 m aralıkla']);
-      sonList.push(['T24 tali taşıyıcı 120', Math.ceil(alan / 0.6 / 1.2 * f), '1,20 m']);
-      sonList.push(['T24 tali taşıyıcı 60', Math.ceil(alan / 0.72 * f), '0,60 m']);
-    } else {
-      sonList.push(['Ana taşıyıcı profil', Math.ceil(alan / 1.2 / 3 * f), '3,00 m · 1,20 m aralıkla']);
-      sonList.push(['Clip-in taşıyıcı profil', Math.ceil(alan / 0.6 / 3 * f), '3,00 m · panel modülüne göre']);
-    }
-    sonList.push(['Duvar köşebendi', Math.ceil(cevre / 3 * 1.05), '3,00 m']);
-    sonList.push(['Askı teli + askı yayı', askı, 'yaklaşık 1,2 × 1,2 m’de bir']);
-    sonList.push(['Tavan dübeli', askı, 'askı başına bir']);
+    sonList = [[hDes.value, panel, kutuYazi(panel, p.paket, 'paket') || sis.ad + (f > 1 ? ' · fire dahil' : '')]];
+    sis.kalem.forEach(function (k) {
+      var adet = Math.ceil(alan * k[1] / (k[2] || 1) - 1e-9);
+      sonList.push([k[0], adet, k[2] ? kutuYazi(adet, k[3], 'kutu') || 'm² başına ' + sayi(k[1], 2) + ' m' : 'm² başına ' + sayi(k[1], 2) + ' adet']);
+    });
     $('#s-alan').textContent = sayi(alan, 1);
-    $('#s-cevre').textContent = sayi(cevre, 1);
     $('#s-panel').textContent = sayi(panel);
     $('#s-panel-ad').textContent = 'adet ' + sis.ad;
+    $('#s-paket').textContent = p.paket ? sayi(Math.ceil(panel / p.paket)) : '–';
+    $('#s-paket-ad').textContent = p.paket ? 'paket panel (' + p.paket + '’li)' : 'paket (soruyoruz)';
     $('#s-liste').innerHTML = sonList.map(function (s) { return '<tr><td>' + s[0] + '<small>' + s[2] + '</small></td><td>' + sayi(s[1]) + '</td></tr>'; }).join('');
-    var mesaj = 'Merhaba, sitenizdeki hesaplayıcıyla ön liste çıkardım (' + sayi(en, 2) + ' × ' + sayi(boy, 2) + ' m = ' + sayi(alan, 1) + ' m²):\n' +
+    var olcu = m2 > 0 ? sayi(alan, 1) + ' m²' : sayi(en, 2) + ' × ' + sayi(boy, 2) + ' m = ' + sayi(alan, 1) + ' m²';
+    var mesaj = 'Merhaba, sitenizdeki hesaplayıcıyla ön liste çıkardım (' + olcu + ', ' + hSis.options[hSis.selectedIndex].text + '):\n' +
       sonList.map(function (s) { return '• ' + s[0] + ': ' + sayi(s[1]) + ' adet'; }).join('\n') + '\nFiyat alabilir miyim?';
     var a = $('#hesap-wa'); a.href = waLink(mesaj); a.target = '_blank'; a.rel = 'noopener';
   }
   hSis.addEventListener('change', function () { panelDoldur(); hesapla(); });
-  [hEn, hBoy, hDes, hFire].forEach(function (e) { e.addEventListener('input', hesapla); e.addEventListener('change', hesapla); });
+  [hEn, hBoy, hM2, hDes, hFire].forEach(function (e) { e.addEventListener('input', hesapla); e.addEventListener('change', hesapla); });
   $('#hesap-form').addEventListener('submit', function (e) { e.preventDefault(); });
   panelDoldur(); hesapla();
 
